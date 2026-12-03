@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מרחב טיפולי CBT | יומנים ושאלוני אכילה רגשית</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <a class="logo" onclick="switchPage('home')">
+                <div class="logo-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                <span>דיאנה דבורקין | CBT</span>
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="תפריט">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item active" data-page="home"><a onclick="switchPage('home')">בית ואודות</a></li>
+                <li class="nav-item" data-page="mood"><a onclick="switchPage('mood')">יומן מצב רוח</a></li>
+                <li class="nav-item" data-page="efrat"><a onclick="switchPage('efrat')">יומן אפר"ת</a></li>
+                <li class="nav-item" data-page="diagnostics"><a onclick="switchPage('diagnostics')">שאלונים ואבחון</a></li>
+                <li class="nav-item" data-page="resources"><a onclick="switchPage('resources')">ספרייה ומקורות</a></li>
+                <li class="nav-item" data-page="contact"><a onclick="switchPage('contact')">צור קשר</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+
+            <!-- PAGE 1: HOME & ABOUT -->
+            <section id="home" class="page active">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1>טיפול קוגניטיבי התנהגותי (CBT) ב<span>אכילה רגשית</span></h1>
+                        <p>שלום, אני דיאנה דבורקין, מטפלת מוסמכת בגישת CBT. במרחב הטיפולי הזה תמצאו כלים מתקדמים לניטור רגשות, ניתוח מחשבות אוטומטיות ושאלונים מבוססי מחקר המיועדים לסייע לכם להבין את הקשר שבין רגש, מחשבה ודפוסי אכילה.</p>
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="switchPage('diagnostics')">התחלת אבחון עצמי</button>
+                            <button class="btn btn-secondary" onclick="switchPage('efrat')">תרגול יומן אפר"ת</button>
+                        </div>
+                    </div>
+                    <div class="hero-image-container">
+                        <div class="hero-bg-accent"></div>
+                        <div class="hero-image-wrapper">
+                            <img src="therapist_avatar.png" alt="דיאנה דבורקין - מטפלת CBT" class="hero-image" id="avatarImage">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-header" style="margin-top: 5rem;">
+                    <h2>כלים טיפוליים דיגיטליים</h2>
+                    <p>הכלים להלן נועדו לשימושכם האישי ומבוססים על שיטות טיפול מוכחות מחקרית. כל המידע שתוזינו נשמר מקומית על הדפדפן שלכם לשמירה על פרטיות מלאה.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="card" onclick="switchPage('mood')" style="cursor: pointer;">
+                        <span class="card-icon"><i class="fa-regular fa-face-smile-beam"></i></span>
+                        <h3>יומן מצב רוח יומי</h3>
+                        <p>עקבו אחר התנודות הרגשיות שלכם, תעדו את עוצמת הרגש וזהו טריגרים המקשרים בין תחושות פנימיות לדחף לאכול.</p>
+                    </div>
+                    <div class="card" onclick="switchPage('efrat')" style="cursor: pointer;">
+                        <span class="card-icon"><i class="fa-solid fa-arrows-split-up-and-left"></i></span>
+                        <h3>יומן אפר"ת מודרך</h3>
+                        <p>כלי קלאסי ב-CBT לניתוח אירועים (אירוע ➔ פרשנות ➔ רגש ➔ תגובה) המאפשר לאתגר מחשבות אוטומטיות ולמצוא פרשנות גמישה ומקדמת.</p>
+                    </div>
+                    <div class="card" onclick="switchPage('diagnostics')" style="cursor: pointer;">
+                        <span class="card-icon"><i class="fa-solid fa-clipboard-list"></i></span>
+                        <h3>שאלוני אבחון, מוטיבציה וג'ודית בק</h3>
+                        <p>מלאו שאלון אינטק, EES, אכילה קשובה, שאלון מוטיבציה לשינוי, כלי מדידה והתמדה, וכל שאלוני ה-CBT לפי שיטת ג'ודית בק.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 2: MOOD DIARY -->
+            <section id="mood" class="page">
+                <div class="section-header">
+                    <h2>יומן מצב רוח אינטראקטיבי</h2>
+                    <p>ניטור יומיומי של רגשות ועוצמתם עוזר לזהות דפוסי התנהגות אוטומטיים ולקשר בינם לבין אכילה.</p>
+                </div>
+
+                <div class="tool-layout">
+                    <!-- Form Card -->
+                    <div class="form-card">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary-dark); font-family: 'Rubik';">תיעוד מצב רוח חדש</h3>
+                        <form id="moodForm" onsubmit="saveMoodLog(event)">
+                            <div class="form-group">
+                                <label>איך המרגש עכשיו? (בחרו את הרגש הדומיננטי)</label>
+                                <div class="mood-selector">
+                                    <button type="button" class="mood-btn" data-mood="שמח/ה" onclick="selectMood(this)">
+                                        <span class="emoji">😊</span>
+                                        <span>שמח/ה</span>
+                                    </button>
+                                    <button type="button" class="mood-btn" data-mood="חושש/ת" onclick="selectMood(this)">
+                                        <span class="emoji">😰</span>
+                                        <span>לחוץ/חושש</span>
+                                    </button>
+                                    <button type="button" class="mood-btn" data-mood="עצוב/ה" onclick="selectMood(this)">
+                                        <span class="emoji">😢</span>
+                                        <span>עצוב/ה</span>
+                                    </button>
+                                    <button type="button" class="mood-btn" data-mood="כועס/ת" onclick="selectMood(this)">
+                                        <span class="emoji">😠</span>
+                                        <span>כועס/ת</span>
+                                    </button>
+                                    <button type="button" class="mood-btn" data-mood="רגוע/ה" onclick="selectMood(this)">
+                                        <span class="emoji">😌</span>
+                                        <span>רגוע/ה</span>
+                                    </button>
+                                    <button type="button" class="mood-btn" data-mood="מתוסכל/ת" onclick="selectMood(this)">
+                                        <span class="emoji">😫</span>
+                                        <span>מתוסכל/ת</span>
+                                    </button>
+                                </div>
+                                <input type="hidden" id="selectedMoodInput" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>מדד עוצמת הרגש (1 - חלש מאוד, 10 - חזק באופן קיצוני)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="moodIntensity" min="1" max="10" value="5" oninput="updateIntensityLabel(this.value)">
+                                    <div class="slider-labels">
+                                        <span>1</span>
+                                        <span id="intensityValDisplay" style="font-weight: 800; color: var(--primary-color);">5</span>
+                                        <span>10</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="moodThoughts">מחשבות שעוברות בראש כרגע</label>
+                                <textarea id="moodThoughts" rows="3" placeholder="מה את/ה חושב/ת כרגע שמזין את הרגש הזה?"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="moodPhysical">תחושות גופניות נלוות</label>
+                                <input type="text" id="moodPhysical" placeholder="לדוגמה: מועקה בחזה, פרפרים בבטן, כיווץ בכתפיים...">
+                            </div>
+
+                            <div class="form-group">
+                                <label>האם הרגשת דחף לאכול בעקבות הרגש הזה?</label>
+                                <select id="moodFoodTrigger">
+                                    <option value="לא">לא, אין קשר לאוכל</option>
+                                    <option value="כן - דחף קל">כן - עלה דחף קל לאכול</option>
+                                    <option value="כן - דחף חזק">כן - עלה דחף חזק מאוד לאכול</option>
+                                    <option value="כן - אכלתי בפועל">כן - אכלתי בפועל מתוך צורך רגשי</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">שמור ביומן</button>
+                        </form>
+                    </div>
+
+                    <!-- Log Cards -->
+                    <div>
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary-dark); font-family: 'Rubik';">היסטוריית הרישומים שלי</h3>
+                        <div id="moodRecordsLog" class="records-log">
+                            <!-- JS will populate logs here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 3: EFRAT DIARY -->
+            <section id="efrat" class="page">
+                <div class="section-header">
+                    <h2>יומן אפר"ת מודרך (EFRAT)</h2>
+                    <p>שיטה מובנית לזיהוי, איתגור ושינוי דפוסי חשיבה והתנהגות מעכבים.</p>
+                </div>
+
+                <div class="tool-layout">
+                    <!-- Form Wizard Card -->
+                    <div class="form-card">
+                        <div class="wizard-steps">
+                            <div class="wizard-step active" id="stepIndicator-1">א</div>
+                            <div class="wizard-step" id="stepIndicator-2">פ</div>
+                            <div class="wizard-step" id="stepIndicator-3">ר</div>
+                            <div class="wizard-step" id="stepIndicator-4">ת</div>
+                        </div>
+
+                        <!-- Step 1: Event -->
+                        <div class="wizard-panel active" id="efratPanel-1">
+                            <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem; font-family: 'Rubik';">אירוע (א)</h3>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">תיאור עובדתי יבש ונטול פרשנות של מה שקרה (כמו מצלמת וידאו).</p>
+                            <div class="form-group">
+                                <label for="efratEvent">מה קרה בפועל?</label>
+                                <textarea id="efratEvent" rows="4" placeholder="דוגמה: עליתי על המשקל בבוקר והמספר הראה עליה של חצי קילו / הבוס העיר לי על הדוח..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Interpretation -->
+                        <div class="wizard-panel" id="efratPanel-2">
+                            <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem; font-family: 'Rubik';">פרשנות (פ)</h3>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">המחשבה האוטומטית שעברה בראש מיד לאחר שהתרחש האירוע.</p>
+                            <div class="form-group">
+                                <label for="efratThoughts">מה עבר לך בראש?</label>
+                                <textarea id="efratThoughts" rows="3" placeholder="דוגמה: אני בחיים לא ארד במשקל, הכל הרוס / הוא חושב שאני לא שווה כלום..."></textarea>
+                            </div>
+                            
+                            <div class="helper-box">
+                                <h4>💡 אתגור קוגניטיבי (פרשנות אלטרנטיבית)</h4>
+                                <p>שאלו את עצמכם: האם יש פרשנות נוספת, מציאותית או חומלת יותר לאירוע? מה הייתם אומרים לחבר/ה טוב/ה במצב הזה?</p>
+                                <div class="form-group" style="margin-top: 1rem; margin-bottom: 0;">
+                                    <label for="efratAltThoughts">פרשנות אלטרנטיבית/מחשבה גמישה</label>
+                                    <textarea id="efratAltThoughts" rows="2" placeholder="דוגמה: משקל גוף נוטה לתנודות טבעיות מיום ליום / הבוס העיר באופן נקודתי ורוצה שאשתפר..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Emotion -->
+                        <div class="wizard-panel" id="efratPanel-3">
+                            <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem; font-family: 'Rubik';">רגש (ר)</h3>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">מה הרגשת בלב ובגוף כתוצאה מהפרשנות?</p>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="efratEmotion">מהו הרגש המרכזי?</label>
+                                    <select id="efratEmotion">
+                                        <option value="אכזבה">אכזבה</option>
+                                        <option value="אשמה">אשמה / בושה</option>
+                                        <option value="חרדה">חרדה / לחץ</option>
+                                        <option value="תסכול">תסכול / כעס</option>
+                                        <option value="עצב">עצב / בדידות</option>
+                                        <option value="חוסר אונים">חוסר אונים</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="efratEmotionIntensity">עוצמת הרגש (1-10)</label>
+                                    <select id="efratEmotionIntensity">
+                                        <option value="1">1 (חלש)</option>
+                                        <option value="3">3</option>
+                                        <option value="5" selected>5</option>
+                                        <option value="7">7</option>
+                                        <option value="9">9</option>
+                                        <option value="10">10 (חזק מאוד)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Response -->
+                        <div class="wizard-panel" id="efratPanel-4">
+                            <h3 style="color: var(--primary-dark); margin-bottom: 0.5rem; font-family: 'Rubik';">תגובה (ת)</h3>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">מה עשית בפועל? ההתנהגות שלך בעקבות הרגש.</p>
+                            <div class="form-group">
+                                <label for="efratBehavior">כיצד הגבת בפועל?</label>
+                                <textarea id="efratBehavior" rows="3" placeholder="דוגמה: הלכתי למטבח ואכלתי חבילת שוקולד / הסתגרתי בחדר ולא עניתי לטלפונים..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>האם התגובה כללה אכילה רגשית?</label>
+                                <select id="efratEatingResponse">
+                                    <option value="לא">לא, לא כלל אכילה</option>
+                                    <option value="כן - אכילה של כמות קטנה">כן - אכילה של כמות קטנה/חטיף כנחמה</option>
+                                    <option value="כן - בולמוס / אכילה בלתי נשלטת">כן - אכלתי כמות גדולה באופן בלתי נשלט</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Wizard Controls -->
+                        <div class="wizard-buttons">
+                            <button type="button" class="btn btn-secondary" id="efratPrevBtn" onclick="navigateWizard(-1)" disabled>הקודם</button>
+                            <button type="button" class="btn btn-primary" id="efratNextBtn" onclick="navigateWizard(1)">הבא</button>
+                        </div>
+                    </div>
+
+                    <!-- Logs List -->
+                    <div>
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary-dark); font-family: 'Rubik';">אירועי אפר"ת קודמים</h3>
+                        <div id="efratRecordsLog" class="records-log">
+                            <!-- JS will populate logs here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 4: DIAGNOSTICS & QUESTIONNAIRES -->
+            <section id="diagnostics" class="page">
+                <div class="section-header">
+                    <h2>שאלונים ואבחון עצמי</h2>
+                    <p>מלאו את השאלונים כדי לקבל משוב מבוסס מדע והמלצות לשיפור דפוסי האכילה.</p>
+                </div>
+
+                <div class="quest-nav">
+                    <button class="quest-tab active" data-tab="intake" onclick="switchQuestTab('intake')">1. שאלון אינטק מקיף</button>
+                    <button class="quest-tab" data-tab="ees" onclick="switchQuestTab('ees')">2. אכילה רגשית (EES)</button>
+                    <button class="quest-tab" data-tab="mindful" onclick="switchQuestTab('mindful')">3. אכילה קשובה</button>
+                    <button class="quest-tab" data-tab="motivation" onclick="switchQuestTab('motivation')">4. מוטיבציה לשינוי</button>
+                    <button class="quest-tab" data-tab="adherence" onclick="switchQuestTab('adherence')">5. מדידה והתמדה</button>
+                    <button class="quest-tab" data-tab="beck" onclick="switchQuestTab('beck')">6. שאלוני ג'ודית בק (CBT)</button>
+                </div>
+
+                <!-- SUB-PAGE 1: INTAKE -->
+                <div id="quest-intake" class="quest-content active">
+                    <div class="form-card" style="max-width: 800px; margin: 0 auto;">
+                        <h3 style="color: var(--primary-dark); font-family: 'Rubik'; margin-bottom: 1.5rem; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 0.5rem;">שאלון קבלה לאכילה רגשית</h3>
+                        <form id="intakeForm" onsubmit="generateIntakeSummary(event)">
+                            
+                            <h4 style="color: var(--secondary-color); margin-bottom: 1rem;">פרטים אישיים</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="intakeName">שם מלא</label>
+                                    <input type="text" id="intakeName" required placeholder="ישראל ישראלי">
+                                </div>
+                                <div class="form-group">
+                                    <label for="intakeAge">גיל</label>
+                                    <input type="text" id="intakeAge" required placeholder="לדוגמה: 35">
+                                </div>
+                            </div>
+
+                            <h4 style="color: var(--secondary-color); margin-bottom: 1rem; margin-top: 1.5rem;">היסטוריית אכילה ודיאטות</h4>
+                            <div class="form-group">
+                                <label for="intakeDiets">תאר/י בקצרה את היסטוריית הדיאטות והמשקל שלך</label>
+                                <textarea id="intakeDiets" rows="3" placeholder="כמה דיאטות ניסית בעבר? האם הייתה ירידה ועליה חזרה?"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>אילו מצבים רגשיים מעוררים אצלך הכי הרבה דחף לאכול? (ניתן לבחור מספר אפשרויות)</label>
+                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; margin-top: 0.5rem;">
+                                    <label style="font-weight: 500;"><input type="checkbox" name="triggerCheck" value="שעמום" style="margin-left: 0.5rem;"> שעמום</label>
+                                    <label style="font-weight: 500;"><input type="checkbox" name="triggerCheck" value="מתח / לחץ" style="margin-left: 0.5rem;"> מתח / לחץ בעבודה או בבית</label>
+                                    <label style="font-weight: 500;"><input type="checkbox" name="triggerCheck" value="בדידות" style="margin-left: 0.5rem;"> בדידות / ריקנות</label>
+                                    <label style="font-weight: 500;"><input type="checkbox" name="triggerCheck" value="כעס / תסכול" style="margin-left: 0.5rem;"> כעס / תסכול</label>
+                                    <label style="font-weight: 500;"><input type="checkbox" name="triggerCheck" value="עייפות" style="margin-left: 0.5rem;"> עייפות / תשישות</label>
+                                    <label style="font-weight: 500;"><input type="checkbox" name="triggerCheck" value="עצב / דכדוך" style="margin-left: 0.5rem;"> עצב / דכדוך</label>
+                                </div>
+                            </div>
+
+                            <div class="form-row" style="margin-top: 1.5rem;">
+                                <div class="form-group">
+                                    <label for="intakeNightEating">האם יש דפוס של אכילה לילית מוגברת?</label>
+                                    <select id="intakeNightEating">
+                                        <option value="לא">לא</option>
+                                        <option value="לעיתים רחוקות">לעיתים רחוקות</option>
+                                        <option value="כן, כמעט כל לילה">כן, כמעט כל לילה</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="intakeReadiness">רמת המוכנות שלך לשינוי הרגלים (1-5)</label>
+                                    <select id="intakeReadiness">
+                                        <option value="1">1 - לא מוכן/ה עדיין</option>
+                                        <option value="2">2 - חושב/ת על זה</option>
+                                        <option value="3">3 - מתחיל/ה להתכונן</option>
+                                        <option value="4" selected>4 - מוכן/ה לפעולה</option>
+                                        <option value="5">5 - נחוש/ה מאוד ומחויב/ת</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="intakeGoals">מהם היעדים הטיפוליים העיקריים שלך?</label>
+                                <textarea id="intakeGoals" rows="2" placeholder="לדוגמה: להפסיק לאכול כשאני לחוץ, לפתח יחסים בריאים עם אוכל..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;"><i class="fa-solid fa-file-export" style="margin-left: 0.5rem;"></i>ייצר סיכום מוכן להדפסה / שמירה</button>
+                        </form>
+
+                        <!-- Intake Summary Output (Printable Card) -->
+                        <div id="print-preview-section">
+                            <!-- Javascript will populate this section for print preview -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-PAGE 2: EES (Emotional Eating Scale) -->
+                <div id="quest-ees" class="quest-content">
+                    <div class="form-card" style="max-width: 800px; margin: 0 auto;">
+                        <h3 style="color: var(--primary-dark); font-family: 'Rubik'; margin-bottom: 1rem;">מדד אכילה רגשית אדפטיבי (EES)</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem;">אנא סמנו לגבי כל אחד מההיגדים הבאים, באיזו מידה מתעורר בכם דחף לאכול כשאתם חווים את ההרגשה המתוארת:</p>
+                        
+                        <form id="eesForm" onsubmit="calculateEES(event)">
+                            <div class="q-list">
+                                <!-- Q1 -->
+                                <div class="q-item" data-category="anger">
+                                    <div class="q-text">1. כאשר אני מרגיש/ה כועס/ת או מעוצבנ/ת:</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="ees-q1" value="1" required> בכלל לא</label>
+                                        <label class="option-label"><input type="radio" name="ees-q1" value="2"> במידה מועטה</label>
+                                        <label class="option-label"><input type="radio" name="ees-q1" value="3"> במידה בינונית</label>
+                                        <label class="option-label"><input type="radio" name="ees-q1" value="4"> במידה רבה</label>
+                                        <label class="option-label"><input type="radio" name="ees-q1" value="5"> במידה רבה מאוד</label>
+                                    </div>
+                                </div>
+                                <!-- Q2 -->
+                                <div class="q-item" data-category="anxiety">
+                                    <div class="q-text">2. כאשר אני חווה מתח או לחץ נפשי:</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="ees-q2" value="1" required> בכלל לא</label>
+                                        <label class="option-label"><input type="radio" name="ees-q2" value="2"> במידה מועטה</label>
+                                        <label class="option-label"><input type="radio" name="ees-q2" value="3"> במידה בינונית</label>
+                                        <label class="option-label"><input type="radio" name="ees-q2" value="4"> במידה רבה</label>
+                                        <label class="option-label"><input type="radio" name="ees-q2" value="5"> במידה רבה מאוד</label>
+                                    </div>
+                                </div>
+                                <!-- Q3 -->
+                                <div class="q-item" data-category="sadness">
+                                    <div class="q-text">3. כאשר אני מרגיש/ה בודד/ה או מבודד/ת מהעולם:</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="ees-q3" value="1" required> בכלל לא</label>
+                                        <label class="option-label"><input type="radio" name="ees-q3" value="2"> במידה מועטה</label>
+                                        <label class="option-label"><input type="radio" name="ees-q3" value="3"> במידה בינונית</label>
+                                        <label class="option-label"><input type="radio" name="ees-q3" value="4"> במידה רבה</label>
+                                        <label class="option-label"><input type="radio" name="ees-q3" value="5"> במידה רבה מאוד</label>
+                                    </div>
+                                </div>
+                                <!-- Q4 -->
+                                <div class="q-item" data-category="anger">
+                                    <div class="q-text">4. כאשר אני מרגיש/ה מתוסכל/ת מכך שדברים לא מסתדרים:</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="ees-q4" value="1" required> בכלל לא</label>
+                                        <label class="option-label"><input type="radio" name="ees-q4" value="2"> במידה מועטה</label>
+                                        <label class="option-label"><input type="radio" name="ees-q4" value="3"> במידה בינונית</label>
+                                        <label class="option-label"><input type="radio" name="ees-q4" value="4"> במידה רבה</label>
+                                        <label class="option-label"><input type="radio" name="ees-q4" value="5"> במידה רבה מאוד</label>
+                                    </div>
+                                </div>
+                                <!-- Q5 -->
+                                <div class="q-item" data-category="anxiety">
+                                    <div class="q-text">5. כאשר אני מרגיש/ה מודאג/ת לגבי העתיד:</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="ees-q5" value="1" required> בכלל לא</label>
+                                        <label class="option-label"><input type="radio" name="ees-q5" value="2"> במידה מועטה</label>
+                                        <label class="option-label"><input type="radio" name="ees-q5" value="3"> במידה בינונית</label>
+                                        <label class="option-label"><input type="radio" name="ees-q5" value="4"> במידה רבה</label>
+                                        <label class="option-label"><input type="radio" name="ees-q5" value="5"> במידה רבה מאוד</label>
+                                    </div>
+                                </div>
+                                <!-- Q6 -->
+                                <div class="q-item" data-category="sadness">
+                                    <div class="q-text">6. כאשר אני מרגיש/ה עצב או דכדוך קל:</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="ees-q6" value="1" required> בכלל לא</label>
+                                        <label class="option-label"><input type="radio" name="ees-q6" value="2"> במידה מועטה</label>
+                                        <label class="option-label"><input type="radio" name="ees-q6" value="3"> במידה בינונית</label>
+                                        <label class="option-label"><input type="radio" name="ees-q6" value="4"> במידה רבה</label>
+                                        <label class="option-label"><input type="radio" name="ees-q6" value="5"> במידה רבה מאוד</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">חשב תוצאות שאלון EES</button>
+                        </form>
+
+                        <!-- EES Results Output -->
+                        <div id="eesResults" class="results-box">
+                            <div class="score-badge">
+                                <span class="score-val" id="eesScoreVal">3.4</span>
+                                <span class="score-lbl">ציון כללי</span>
+                            </div>
+                            <h3>תוצאות אבחון הדחף לאכול</h3>
+                            <p class="results-description" id="eesResultDesc">הציון הכללי שלך מעיד על רמה בינונית של אכילה רגשית. להלן ניתוח של תתי-המדדים בהתאם לרגשות השונים:</p>
+                            
+                            <div class="subscales-grid">
+                                <div class="subscale-card">
+                                    <div class="subscale-name">אכילה מתוך כעס / תסכול</div>
+                                    <div class="subscale-bar-wrapper">
+                                        <div class="subscale-bar" id="bar-anger"></div>
+                                    </div>
+                                    <div class="subscale-val" id="val-anger">0.0 / 5</div>
+                                </div>
+                                <div class="subscale-card">
+                                    <div class="subscale-name">אכילה מתוך חרדה / לחץ</div>
+                                    <div class="subscale-bar-wrapper">
+                                        <div class="subscale-bar" id="bar-anxiety"></div>
+                                    </div>
+                                    <div class="subscale-val" id="val-anxiety">0.0 / 5</div>
+                                </div>
+                                <div class="subscale-card">
+                                    <div class="subscale-name">אכילה מתוך עצב / בדידות</div>
+                                    <div class="subscale-bar-wrapper">
+                                        <div class="subscale-bar" id="bar-sadness"></div>
+                                    </div>
+                                    <div class="subscale-val" id="val-sadness">0.0 / 5</div>
+                                </div>
+                            </div>
+                            
+                            <div class="helper-box" style="text-align: right; margin-bottom: 0;">
+                                <h4>💡 המלצה טיפולית ממוקדת CBT:</h4>
+                                <p id="eesRecommendation">מומלץ לתרגל שימוש ביומן אפר"ת בכל פעם שעולה דחף לאכול, במיוחד ברגשות שבהם הציון היה גבוה. זיהוי המחשבה האוטומטית המקשרת בין הרגש לאוכל הוא הצעד הראשון בדרך ליצירת הרגלים מודעים.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-PAGE 3: MINDFUL EATING MINI-TEST -->
+                <div id="quest-mindful" class="quest-content">
+                    <div class="form-card" style="max-width: 800px; margin: 0 auto;">
+                        <h3 style="color: var(--primary-dark); font-family: 'Rubik'; margin-bottom: 1rem;">בוחן אכילה קשובה מהיר (Mindful Eating)</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 2rem;">מלאו את השאלון הקצר הבא כדי להבין את רמת המודעות שלכם לחיווי רעב ושובע פיזיולוגיים לעומת אכילה אוטומטית:</p>
+                        
+                        <form id="mindfulForm" onsubmit="calculateMindfulEating(event)">
+                            <div class="q-list">
+                                <!-- Q1 -->
+                                <div class="q-item">
+                                    <div class="q-text">1. אני מוצא/ת את עצמי אוכל/ת בלי לשים לב, תוך כדי צפייה במסכים או עבודה:</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="me-q1" value="1" required> כמעט תמיד</label>
+                                        <label class="option-label"><input type="radio" name="me-q1" value="2"> לעיתים קרובות</label>
+                                        <label class="option-label"><input type="radio" name="me-q1" value="3"> מדי פעם</label>
+                                        <label class="option-label"><input type="radio" name="me-q1" value="4"> לעיתים רחוקות</label>
+                                        <label class="option-label"><input type="radio" name="me-q1" value="5"> אף פעם לא</label>
+                                    </div>
+                                </div>
+                                <!-- Q2 -->
+                                <div class="q-item">
+                                    <div class="q-text">2. קשה לי לעצור את האכילה גם כשאני מרגיש/ה שביעות רצון ושובע גופני:</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="me-q2" value="1" required> כמעט תמיד</label>
+                                        <label class="option-label"><input type="radio" name="me-q2" value="2"> לעיתים קרובות</label>
+                                        <label class="option-label"><input type="radio" name="me-q2" value="3"> מדי פעם</label>
+                                        <label class="option-label"><input type="radio" name="me-q2" value="4"> לעיתים רחוקות</label>
+                                        <label class="option-label"><input type="radio" name="me-q2" value="5"> אף פעם לא</label>
+                                    </div>
+                                </div>
+                                <!-- Q3 -->
+                                <div class="q-item">
+                                    <div class="q-text">3. אני מסוגל/ת להבחין בבירור בין רעב פיזי (קרקור בבטן, חולשה) לרעב רגשי (חשק ספציפי למתוק/פחמימה):</div>
+                                    <div class="options-group">
+                                        <!-- Note: This question is positively phrased, scoring is reversed (5 for almost always, 1 for never) -->
+                                        <label class="option-label"><input type="radio" name="me-q3" value="5" required> כמעט תמיד</label>
+                                        <label class="option-label"><input type="radio" name="me-q3" value="4"> לעיתים קרובות</label>
+                                        <label class="option-label"><input type="radio" name="me-q3" value="3"> מדי פעם</label>
+                                        <label class="option-label"><input type="radio" name="me-q3" value="2"> לעיתים רחוקות</label>
+                                        <label class="option-label"><input type="radio" name="me-q3" value="1"> אף פעם לא</label>
+                                    </div>
+                                </div>
+                                <!-- Q4 -->
+                                <div class="q-item">
+                                    <div class="q-text">4. אני אוכל/ת מהר מאוד, לפעמים כמעט בלי ללעוס היטב את האוכל:</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="me-q4" value="1" required> כמעט תמיד</label>
+                                        <label class="option-label"><input type="radio" name="me-q4" value="2"> לעיתים קרובות</label>
+                                        <label class="option-label"><input type="radio" name="me-q4" value="3"> מדי פעם</label>
+                                        <label class="option-label"><input type="radio" name="me-q4" value="4"> לעיתים רחוקות</label>
+                                        <label class="option-label"><input type="radio" name="me-q4" value="5"> אף פעם לא</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">חשב תוצאות אכילה קשובה</button>
+                        </form>
+
+                        <!-- Mindful Eating Results Output -->
+                        <div id="mindfulResults" class="results-box">
+                            <div class="score-badge" style="background-color: var(--secondary-color); box-shadow: 0 6px 15px rgba(217, 138, 114, 0.3);">
+                                <span class="score-val" id="mindfulScoreVal">12</span>
+                                <span class="score-lbl">מתוך 20</span>
+                            </div>
+                            <h3>רמת האכילה הקשובה שלך</h3>
+                            <p class="results-description" id="mindfulResultDesc">הציון שלך מעיד על מודעות חלקית בלבד לאכילה קשובה.</p>
+                            
+                            <div class="helper-box" style="text-align: right; margin-bottom: 0;">
+                                <h4>💡 טיפ לאכילה קשובה (Mindfulness):</h4>
+                                <p id="mindfulRecommendation">נסו להקדיש לפחות ארוחה אחת ביום לאכילה ללא מסכים (טלוויזיה, טלפון, מחשב). התמקדו בטעם, במרקם ובריח של האוכל, ושימו לב לחצי דקה של עצירה באמצע הארוחה כדי לבחון את רמת השובע שלכם.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-PAGE 4: MOTIVATION TO CHANGE -->
+                <div id="quest-motivation" class="quest-content">
+                    <div class="form-card" style="max-width: 850px; margin: 0 auto;">
+                        <h3 style="color: var(--primary-dark); font-family: 'Rubik'; margin-bottom: 0.8rem;">שאלון מוטיבציה ומוכנות לשינוי</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">מבוסס על מודל שלבי השינוי (Stages of Change) וניתוח יתרונות-חסרונות בשיטת CBT, להערכת רמת המחויבות, הביטחון העצמי והחסמים לשינוי.</p>
+
+                        <form id="motivationForm" onsubmit="calculateMotivation(event)">
+                            <div class="form-group">
+                                <label>1. עד כמה חשוב לך לבצע שינוי בדפוסי החשיבה והאכילה בתקופה זו? (1-10)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="motImportance" min="1" max="10" value="7" oninput="document.getElementById('motImpVal').textContent = this.value">
+                                    <div class="slider-labels">
+                                        <span>1 (לא חשוב)</span>
+                                        <span id="motImpVal" style="font-weight: 800; color: var(--primary-color);">7</span>
+                                        <span>10 (קריטי עבורי)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>2. עד כמה את/ה מרגיש/ה ביטחון ומסוגלות שתצליח/י לעמוד בשינוי? (1-10)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="motConfidence" min="1" max="10" value="6" oninput="document.getElementById('motConfVal').textContent = this.value">
+                                    <div class="slider-labels">
+                                        <span>1 (כלל לא בטוח/ה)</span>
+                                        <span id="motConfVal" style="font-weight: 800; color: var(--primary-color);">6</span>
+                                        <span>10 (ביטחון מלא)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>3. עד כמה את/ה מוכן/ה להתחיל ליישם צעדים מעשיים כבר השבוע? (1-10)</label>
+                                <div class="slider-container">
+                                    <input type="range" id="motReadiness" min="1" max="10" value="7" oninput="document.getElementById('motReadVal').textContent = this.value">
+                                    <div class="slider-labels">
+                                        <span>1 (עדיין לא מוכן/ה)</span>
+                                        <span id="motReadVal" style="font-weight: 800; color: var(--primary-color);">7</span>
+                                        <span>10 (מוכן/ה לפעולה מיידית)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="q-list">
+                                <div class="q-item">
+                                    <div class="q-text">4. אני מזהה בבירור שההרגלים הנוכחיים פוגעים באיכות החיים או בבריאות שלי:</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="mot-q1" value="1" required> לא מסכים/ה כלל</label>
+                                        <label class="option-label"><input type="radio" name="mot-q1" value="2"> מסכים/ה מעט</label>
+                                        <label class="option-label"><input type="radio" name="mot-q1" value="3"> מסכים/ה במידה בינונית</label>
+                                        <label class="option-label"><input type="radio" name="mot-q1" value="4"> מסכים/ה במידה רבה</label>
+                                        <label class="option-label"><input type="radio" name="mot-q1" value="5"> מסכים/ה מאוד</label>
+                                    </div>
+                                </div>
+
+                                <div class="q-item">
+                                    <div class="q-text">5. אני מוכן/ה להשקיע זמן קבוע במילוי יומנים ותרגול משימות טיפוליות בין פגישות:</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="mot-q2" value="1" required> לא מסכים/ה כלל</label>
+                                        <label class="option-label"><input type="radio" name="mot-q2" value="2"> מסכים/ה מעט</label>
+                                        <label class="option-label"><input type="radio" name="mot-q2" value="3"> מסכים/ה במידה בינונית</label>
+                                        <label class="option-label"><input type="radio" name="mot-q2" value="4"> מסכים/ה במידה רבה</label>
+                                        <label class="option-label"><input type="radio" name="mot-q2" value="5"> מסכים/ה מאוד</label>
+                                    </div>
+                                </div>
+
+                                <div class="q-item">
+                                    <div class="q-text">6. גם אם תהיה מעידה או יום קשה, אמשיך בתהליך במקום לוותר על הכל ("הכל או כלום"):</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="mot-q3" value="1" required> לא מסכים/ה כלל</label>
+                                        <label class="option-label"><input type="radio" name="mot-q3" value="2"> מסכים/ה מעט</label>
+                                        <label class="option-label"><input type="radio" name="mot-q3" value="3"> מסכים/ה במידה בינונית</label>
+                                        <label class="option-label"><input type="radio" name="mot-q3" value="4"> מסכים/ה במידה רבה</label>
+                                        <label class="option-label"><input type="radio" name="mot-q3" value="5"> מסכים/ה מאוד</label>
+                                    </div>
+                                </div>
+
+                                <div class="q-item">
+                                    <div class="q-text">7. השינוי נמצא כרגע בראש סדר העדיפויות שלי ואני מפנה לו משאבים:</div>
+                                    <div class="options-group">
+                                        <label class="option-label"><input type="radio" name="mot-q4" value="1" required> לא מסכים/ה כלל</label>
+                                        <label class="option-label"><input type="radio" name="mot-q4" value="2"> מסכים/ה מעט</label>
+                                        <label class="option-label"><input type="radio" name="mot-q4" value="3"> מסכים/ה במידה בינונית</label>
+                                        <label class="option-label"><input type="radio" name="mot-q4" value="4"> מסכים/ה במידה רבה</label>
+                                        <label class="option-label"><input type="radio" name="mot-q4" value="5"> מסכים/ה מאוד</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h4 style="color: var(--secondary-color); margin-bottom: 1rem;">מאזן החלטות (שיטת ג'ודית בק: יתרונות מול חסמים)</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="motPros">מהם היתרונות המשמעותיים שארוויח מהשינוי?</label>
+                                    <textarea id="motPros" rows="3" placeholder="לדוגמה: תחושת שליטה, שקט נפשי, פחות רגשות אשם, אנרגיה גבוהה יותר..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="motCons">מה עלול להקשות עליי או לגרום לי לעצור?</label>
+                                    <textarea id="motCons" rows="3" placeholder="לדוגמה: לחץ בעבודה, עייפות בערב, חשש מכישלון..."></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">חשב מדד מוטיבציה ושמור</button>
+                        </form>
+
+                        <div id="motivationResults" class="results-box">
+                            <div class="score-badge">
+                                <span class="score-val" id="motScoreVal">78%</span>
+                                <span class="score-lbl">מדד מוטיבציה</span>
+                            </div>
+                            <h3 id="motStageTitle">שלב ההכנה / פעולה</h3>
+                            <p class="results-description" id="motResultDesc"></p>
+
+                            <div class="subscales-grid">
+                                <div class="subscale-card">
+                                    <div class="subscale-name">חשיבות השינוי</div>
+                                    <div class="subscale-bar-wrapper"><div class="subscale-bar" id="bar-mot-imp"></div></div>
+                                    <div class="subscale-val" id="val-mot-imp">0 / 10</div>
+                                </div>
+                                <div class="subscale-card">
+                                    <div class="subscale-name">ביטחון ומסוגלות</div>
+                                    <div class="subscale-bar-wrapper"><div class="subscale-bar" id="bar-mot-conf"></div></div>
+                                    <div class="subscale-val" id="val-mot-conf">0 / 10</div>
+                                </div>
+                                <div class="subscale-card">
+                                    <div class="subscale-name">מוכנות לפעולה</div>
+                                    <div class="subscale-bar-wrapper"><div class="subscale-bar" id="bar-mot-read"></div></div>
+                                    <div class="subscale-val" id="val-mot-read">0 / 10</div>
+                                </div>
+                            </div>
+
+                            <div class="helper-box" style="text-align: right; margin-bottom: 0;">
+                                <h4>💡 המלצה קלינית לחיזוק המוטיבציה:</h4>
+                                <p id="motRecommendation"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-PAGE 5: MEASUREMENT & ADHERENCE TRACKER -->
+                <div id="quest-adherence" class="quest-content">
+                    <div style="max-width: 1050px; margin: 0 auto;">
+                        <div class="kpi-grid">
+                            <div class="kpi-card">
+                                <div class="kpi-value" id="kpiAdherenceAvg">0%</div>
+                                <div class="kpi-label">ממוצע התמדה במשימות CBT</div>
+                            </div>
+                            <div class="kpi-card accent">
+                                <div class="kpi-value" id="kpiEntriesCount">0</div>
+                                <div class="kpi-label">מעקבי התמדה ומדידות שנשמרו</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value" id="kpiMoodTrend">-</div>
+                                <div class="kpi-label">ממוצע הרגשה שבועית (1-10)</div>
+                            </div>
+                        </div>
+
+                        <div class="tool-layout">
+                            <div class="form-card">
+                                <h3 style="color: var(--primary-dark); font-family: 'Rubik'; margin-bottom: 0.6rem;">כלי למדידה, בקרה והתמדה (Outcome & Adherence)</h3>
+                                <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.5rem;">לפי שיטת ג'ודית בק, מדידה עקבית של ביצוע תכנית הפעולה (Action Plan) בין הפגישות היא המפתח להצלחה בטיפול.</p>
+
+                                <form id="adherenceForm" onsubmit="saveAdherenceLog(event)">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="adhPeriod">תקופת מדידה / שבוע</label>
+                                            <input type="text" id="adhPeriod" required placeholder="לדוגמה: שבוע 1 / מפגש 3">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="adhFeeling">תחושה כללית ושליטה (1-10)</label>
+                                            <select id="adhFeeling">
+                                                <option value="1">1 (קושי רב)</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5" selected>5 (מאוזן)</option>
+                                                <option value="6">6</option>
+                                                <option value="7">7</option>
+                                                <option value="8">8</option>
+                                                <option value="9">9</option>
+                                                <option value="10">10 (מצוין ויציב)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>סמנו את המשימות שביצעתם בהתמדה השבוע:</label>
+                                        <div class="checklist-grid">
+                                            <label class="checklist-item"><input type="checkbox" name="adhTask" value="תיעוד יומן מצב רוח"> תיעוד יומן מצב רוח וניטור רגשי</label>
+                                            <label class="checklist-item"><input type="checkbox" name="adhTask" value="תרגול יומן מחשבות / אפר״ת"> תרגול יומן מחשבות / אפר"ת בזמן מצוקה</label>
+                                            <label class="checklist-item"><input type="checkbox" name="adhTask" value="קריאת כרטיסיות התמודדות"> קריאה יומית של כרטיסיות התמודדות (Coping Cards)</label>
+                                            <label class="checklist-item"><input type="checkbox" name="adhTask" value="ביצוע תכנית פעולה"> ביצוע משימות תכנית הפעולה (Action Plan)</label>
+                                            <label class="checklist-item"><input type="checkbox" name="adhTask" value="פעילות של מיומנות והנאה"> ביצוע פעילות יזומה של מסוגלות והנאה / אכילה קשובה</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>ימי התמדה השבוע (מתוך 7 ימים)</label>
+                                        <div class="slider-container">
+                                            <input type="range" id="adhDays" min="0" max="7" value="4" oninput="document.getElementById('adhDaysVal').textContent = this.value">
+                                            <div class="slider-labels">
+                                                <span>0 ימים</span>
+                                                <span id="adhDaysVal" style="font-weight: 800; color: var(--primary-color);">4</span>
+                                                <span>7 ימים</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="adhNotes">מה עזר לי להתמיד ומה הקשה עליי?</label>
+                                        <textarea id="adhNotes" rows="2" placeholder="לדוגמה: תזכורת בטלפון עזרה, בסוף השבוע היה קשה יותר..."></textarea>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary" style="width: 100%;">שמור מדידת התמדה</button>
+                                </form>
+                            </div>
+
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+                                    <h3 style="color: var(--primary-dark); font-family: 'Rubik';">היסטוריית מדדים והתמדה</h3>
+                                    <button type="button" class="btn btn-secondary" style="padding: 0.45rem 1rem; font-size: 0.85rem;" onclick="clearAssessmentHistory()"><i class="fa-solid fa-broom"></i> איפוס מדידות</button>
+                                </div>
+                                <div id="adherenceRecordsLog" class="records-log" style="max-height: 700px;">
+                                    <!-- Populated by JS with both Adherence Logs & Saved Questionnaire Scores -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-PAGE 6: JUDITH BECK CBT QUESTIONNAIRES SUITE -->
+                <div id="quest-beck" class="quest-content">
+                    <div class="form-card" style="max-width: 920px; margin: 0 auto;">
+                        <h3 style="color: var(--primary-dark); font-family: 'Rubik'; margin-bottom: 0.5rem;">סוללת השאלונים והכלים לפי שיטת ג'ודית בק (CBT)</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 1rem;">מבוסס על הספר <strong>"טיפול קוגניטיבי התנהגותי: יסודות ויישום"</strong> מאת ד"ר ג'ודית ס. בק ופרופ' אהרון בק.</p>
+
+                        <div class="clinical-note">
+                            <strong>הערה קלינית ואתית:</strong> שאלונים אלו מהווים גרסאות הערכה ומעקב קוגניטיביות-התנהגותיות המותאמות לשימוש עצמי ולהבאת ממצאים לפגישה עם המטפלת, ואינם מחליפים אבחון פסיכיאטרי או פסיכולוגי פורמלי. כל תוצאה ניתנת לשמירה במעקב ההתקדמות ("מדידה והתמדה").
+                        </div>
+
+                        <div class="beck-subnav">
+                            <button type="button" class="beck-subtab active" data-beck="bdi" onclick="switchBeckTab('bdi')">1. מדד דיכאון ומצב רוח (BDI)</button>
+                            <button type="button" class="beck-subtab" data-beck="bai" onclick="switchBeckTab('bai')">2. מדד חרדה (BAI)</button>
+                            <button type="button" class="beck-subtab" data-beck="das" onclick="switchBeckTab('das')">3. עמדות ואמונות יסוד (DAS/CCD)</button>
+                            <button type="button" class="beck-subtab" data-beck="bhs" onclick="switchBeckTab('bhs')">4. מדד תקווה ועתיד (BHS)</button>
+                            <button type="button" class="beck-subtab" data-beck="worksheet" onclick="switchBeckTab('worksheet')">5. דף מחשבות ותכנית פעולה</button>
+                        </div>
+
+                        <!-- BECK 1: BDI-style Depression & Mood Check -->
+                        <div id="beck-bdi" class="beck-panel active">
+                            <h4 style="color: var(--primary-dark); font-family: 'Rubik'; font-size: 1.25rem; margin-bottom: 0.4rem;">הערכת מצב רוח ודיכאון ברוח סולם בק (BDI)</h4>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">התייחסו לשבועיים האחרונים (כולל היום) וסמנו את התיאור המתאים ביותר למצבכם (סולם 0-3):</p>
+
+                            <form id="bdiForm" onsubmit="calculateBDI(event)">
+                                <div class="q-list">
+                                    <div class="q-item">
+                                        <div class="q-text">1. תחושת עצבות ומצב רוח ירוד:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bdi-q1" value="0" required> איני מרגיש/ה עצוב/ה (0)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q1" value="1"> עצוב/ה לעיתים קרובות (1)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q1" value="2"> עצוב/ה רוב הזמן (2)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q1" value="3"> עצוב/ה מאוד ומתקשה לשאת זאת (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">2. פסימיות והסתכלות על העתיד:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bdi-q2" value="0" required> איני מיואש/ת מהעתיד (0)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q2" value="1"> מיואש/ת יותר מהרגיל (1)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q2" value="2"> איני מצפה שדברים יסתדרו (2)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q2" value="3"> מרגיש/ה שהעתיד חסר תקווה (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">3. תחושת כישלון בעבר:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bdi-q3" value="0" required> איני חש/ה כישלון (0)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q3" value="1"> נכשלתי יותר משצריך (1)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q3" value="2"> כשאני מסתכל/ת אחורה אני רואה הרבה כישלונות (2)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q3" value="3"> מרגיש/ה כישלון מוחלט כאדם (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">4. אובדן הנאה וסיפוק מדברים שגרתיים:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bdi-q4" value="0" required> נהנה/ית כמו בעבר (0)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q4" value="1"> נהנה/ית פחות מבעבר (1)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q4" value="2"> מפיק/ה מעט מאוד הנאה (2)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q4" value="3"> איני מפיק/ה כל הנאה מדבר (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">5. רגשות אשם וביקורת עצמית:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bdi-q5" value="0" required> ללא אשמה או ביקורת חריגה (0)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q5" value="1"> ביקורת עצמית על טעויות קטנות (1)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q5" value="2"> תחושת אשמה רוב הזמן (2)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q5" value="3"> האשמה עצמית כבדה ומתמשכת (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">6. הערכה עצמית ואכזבה מעצמי:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bdi-q6" value="0" required> מרגיש/ה טוב לגבי עצמי (0)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q6" value="1"> איבדתי חלק מהביטחון העצמי (1)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q6" value="2"> מאוכזב/ת מעצמי משמעותית (2)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q6" value="3"> סלידה או כעס עמוק כלפי עצמי (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">7. קושי בקבלת החלטות ובריכוז:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bdi-q7" value="0" required> מחליט/ה ומתרכז/ת כרגיל (0)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q7" value="1"> קשה לי מעט יותר מהרגיל (1)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q7" value="2"> מתקשה מאוד להתרכז ולהחליט (2)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q7" value="3"> כמעט איני מסוגל/ת לקבל החלטות (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">8. אובדן אנרגיה ועייפות:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bdi-q8" value="0" required> רמת אנרגיה רגילה (0)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q8" value="1"> פחות אנרגיה מהרגיל (1)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q8" value="2"> עייפות שמקשה על תפקוד (2)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q8" value="3"> תשישות מוחלטת כמעט כל הזמן (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">9. שינויים בדפוסי השינה:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bdi-q9" value="0" required> שינה תקינה ללא שינוי (0)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q9" value="1"> ישן/ה מעט יותר או פחות מהרגיל (1)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q9" value="2"> הפרעה בולטת בשינה / יקיצה מוקדמת (2)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q9" value="3"> קושי חמור לישון או שינה מופרזת (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">10. שינויים בתיאבון (חוסר תיאבון או אכילת יתר):</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bdi-q10" value="0" required> ללא שינוי בתיאבון (0)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q10" value="1"> תיאבון מופחת או מוגבר מעט (1)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q10" value="2"> שינוי משמעותי בדחף לאכול (2)</label>
+                                            <label class="option-label"><input type="radio" name="bdi-q10" value="3"> איבוד תיאבון מוחלט או דחף כפייתי מתמיד (3)</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">חשב תוצאות מדד דיכאון (BDI)</button>
+                            </form>
+
+                            <div id="bdiResults" class="results-box">
+                                <div class="score-badge">
+                                    <span class="score-val" id="bdiScoreVal">0</span>
+                                    <span class="score-lbl">מתוך 30</span>
+                                </div>
+                                <h3 id="bdiLevelTitle">רמת תסמינים</h3>
+                                <p class="results-description" id="bdiResultDesc"></p>
+                                <div class="subscales-grid-2">
+                                    <div class="subscale-card">
+                                        <div class="subscale-name">תסמינים קוגניטיביים-רגשיים (פריטים 1-6)</div>
+                                        <div class="subscale-bar-wrapper"><div class="subscale-bar" id="bar-bdi-cog"></div></div>
+                                        <div class="subscale-val" id="val-bdi-cog">0 / 18</div>
+                                    </div>
+                                    <div class="subscale-card">
+                                        <div class="subscale-name">תסמינים תפקודיים-גופניים (פריטים 7-10)</div>
+                                        <div class="subscale-bar-wrapper"><div class="subscale-bar" id="bar-bdi-som"></div></div>
+                                        <div class="subscale-val" id="val-bdi-som">0 / 12</div>
+                                    </div>
+                                </div>
+                                <div class="helper-box" style="text-align: right; margin-bottom: 0;">
+                                    <h4>💡 התערבות מומלצת לפי ג'ודית בק:</h4>
+                                    <p id="bdiRecommendation"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BECK 2: BAI-style Anxiety Inventory -->
+                        <div id="beck-bai" class="beck-panel">
+                            <h4 style="color: var(--primary-dark); font-family: 'Rubik'; font-size: 1.25rem; margin-bottom: 0.4rem;">מדד תסמיני חרדה ברוח סולם בק (BAI)</h4>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">באיזו מידה סבלת מכל אחד מהתסמינים הבאים במהלך השבוע האחרון (כולל היום)?</p>
+
+                            <form id="baiForm" onsubmit="calculateBAI(event)">
+                                <div class="q-list">
+                                    <div class="q-item">
+                                        <div class="q-text">1. תחושת דאגנות או חוסר יכולת להירגע:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bai-q1" value="0" required> כלל לא (0)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q1" value="1"> במידה קלה (1)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q1" value="2"> במידה בינונית (2)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q1" value="3"> במידה חמורה (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">2. פחד שהגרוע מכל עומד לקרות (קטסטרופיזציה):</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bai-q2" value="0" required> כלל לא (0)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q2" value="1"> במידה קלה (1)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q2" value="2"> במידה בינונית (2)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q2" value="3"> במידה חמורה (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">3. פחד מאובדן שליטה:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bai-q3" value="0" required> כלל לא (0)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q3" value="1"> במידה קלה (1)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q3" value="2"> במידה בינונית (2)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q3" value="3"> במידה חמורה (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">4. עצבנות, דריכות יתר או תחושת בהלה:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bai-q4" value="0" required> כלל לא (0)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q4" value="1"> במידה קלה (1)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q4" value="2"> במידה בינונית (2)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q4" value="3"> במידה חמורה (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">5. מחשבות מטרידות שחוזרות על עצמן ללא שליטה:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bai-q5" value="0" required> כלל לא (0)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q5" value="1"> במידה קלה (1)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q5" value="2"> במידה בינונית (2)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q5" value="3"> במידה חמורה (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">6. דפיקות לב מואצות או חזקות:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bai-q6" value="0" required> כלל לא (0)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q6" value="1"> במידה קלה (1)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q6" value="2"> במידה בינונית (2)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q6" value="3"> במידה חמורה (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">7. קוצר נשימה או תחושת מחנק:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bai-q7" value="0" required> כלל לא (0)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q7" value="1"> במידה קלה (1)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q7" value="2"> במידה בינונית (2)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q7" value="3"> במידה חמורה (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">8. סחרחורת, חוסר יציבות או תחושת עילפון:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bai-q8" value="0" required> כלל לא (0)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q8" value="1"> במידה קלה (1)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q8" value="2"> במידה בינונית (2)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q8" value="3"> במידה חמורה (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">9. רעד בידיים או מתח וכיווץ שרירים:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bai-q9" value="0" required> כלל לא (0)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q9" value="1"> במידה קלה (1)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q9" value="2"> במידה בינונית (2)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q9" value="3"> במידה חמורה (3)</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">10. אי-נוחות בבטן, בחילה או הזעה/גלי חום:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bai-q10" value="0" required> כלל לא (0)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q10" value="1"> במידה קלה (1)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q10" value="2"> במידה בינונית (2)</label>
+                                            <label class="option-label"><input type="radio" name="bai-q10" value="3"> במידה חמורה (3)</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">חשב תוצאות מדד חרדה (BAI)</button>
+                            </form>
+
+                            <div id="baiResults" class="results-box">
+                                <div class="score-badge" style="background-color: var(--secondary-color);">
+                                    <span class="score-val" id="baiScoreVal">0</span>
+                                    <span class="score-lbl">מתוך 30</span>
+                                </div>
+                                <h3 id="baiLevelTitle">רמת חרדה</h3>
+                                <p class="results-description" id="baiResultDesc"></p>
+                                <div class="subscales-grid-2">
+                                    <div class="subscale-card">
+                                        <div class="subscale-name">חרדה קוגניטיבית (דאגות וקטסטרופיזציה)</div>
+                                        <div class="subscale-bar-wrapper"><div class="subscale-bar" id="bar-bai-cog"></div></div>
+                                        <div class="subscale-val" id="val-bai-cog">0 / 15</div>
+                                    </div>
+                                    <div class="subscale-card">
+                                        <div class="subscale-name">חרדה גופנית / סומטית (תחושות פיזיות)</div>
+                                        <div class="subscale-bar-wrapper"><div class="subscale-bar" id="bar-bai-som"></div></div>
+                                        <div class="subscale-val" id="val-bai-som">0 / 15</div>
+                                    </div>
+                                </div>
+                                <div class="helper-box" style="text-align: right; margin-bottom: 0;">
+                                    <h4>💡 התערבות CBT מומלצת לחרדה:</h4>
+                                    <p id="baiRecommendation"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BECK 3: DAS & Core Beliefs (Cognitive Conceptualization) -->
+                        <div id="beck-das" class="beck-panel">
+                            <h4 style="color: var(--primary-dark); font-family: 'Rubik'; font-size: 1.25rem; margin-bottom: 0.4rem;">שאלון עמדות דיספונקציונליות ואמונות יסוד (DAS / Core Beliefs)</h4>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">בספרה של ג'ודית בק, אמונות היסוד מחולקות ל-3 אשכולות: <strong>חוסר אונים</strong>, <strong>חוסר אהבה</strong> ו<strong>חוסר ערך/פרפקציוניזם</strong>. סמנו באיזו מידה אתם מזדהים עם ההיגדים:</p>
+
+                            <form id="dasForm" onsubmit="calculateDAS(event)">
+                                <div class="q-list">
+                                    <!-- Helplessness -->
+                                    <div class="q-item">
+                                        <div class="q-text">1. אם אינני שולט/ת בכל המצב, דברים ישתבשו ואקרוס תחת העומס:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="das-q1" value="1" required> לא מסכים כלל</label>
+                                            <label class="option-label"><input type="radio" name="das-q1" value="2"> מסכים מעט</label>
+                                            <label class="option-label"><input type="radio" name="das-q1" value="3"> בינוני</label>
+                                            <label class="option-label"><input type="radio" name="das-q1" value="4"> מסכים</label>
+                                            <label class="option-label"><input type="radio" name="das-q1" value="5"> מסכים מאוד</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">2. כשאני נתקל/ת בקושי, אני מרגיש/ה חלש/ה וחסר/ת מסוגלות להתמודד לבד:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="das-q2" value="1" required> לא מסכים כלל</label>
+                                            <label class="option-label"><input type="radio" name="das-q2" value="2"> מסכים מעט</label>
+                                            <label class="option-label"><input type="radio" name="das-q2" value="3"> בינוני</label>
+                                            <label class="option-label"><input type="radio" name="das-q2" value="4"> מסכים</label>
+                                            <label class="option-label"><input type="radio" name="das-q2" value="5"> מסכים מאוד</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">3. אם מנסים לשנות הרגלים קשים, רוב הסיכויים שבסוף אחזור אחורה:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="das-q3" value="1" required> לא מסכים כלל</label>
+                                            <label class="option-label"><input type="radio" name="das-q3" value="2"> מסכים מעט</label>
+                                            <label class="option-label"><input type="radio" name="das-q3" value="3"> בינוני</label>
+                                            <label class="option-label"><input type="radio" name="das-q3" value="4"> מסכים</label>
+                                            <label class="option-label"><input type="radio" name="das-q3" value="5"> מסכים מאוד</label>
+                                        </div>
+                                    </div>
+                                    <!-- Unlovability -->
+                                    <div class="q-item">
+                                        <div class="q-text">4. אם אנשים יכירו אותי באמת על חולשותיי, הם ידחו אותי או יתרחקו:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="das-q4" value="1" required> לא מסכים כלל</label>
+                                            <label class="option-label"><input type="radio" name="das-q4" value="2"> מסכים מעט</label>
+                                            <label class="option-label"><input type="radio" name="das-q4" value="3"> בינוני</label>
+                                            <label class="option-label"><input type="radio" name="das-q4" value="4"> מסכים</label>
+                                            <label class="option-label"><input type="radio" name="das-q4" value="5"> מסכים מאוד</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">5. כדי שיאהבו או יעריכו אותי, אסור לי לאכזב אף אחד:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="das-q5" value="1" required> לא מסכים כלל</label>
+                                            <label class="option-label"><input type="radio" name="das-q5" value="2"> מסכים מעט</label>
+                                            <label class="option-label"><input type="radio" name="das-q5" value="3"> בינוני</label>
+                                            <label class="option-label"><input type="radio" name="das-q5" value="4"> מסכים</label>
+                                            <label class="option-label"><input type="radio" name="das-q5" value="5"> מסכים מאוד</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">6. בלי אישור או אהבה מהסביבה, איני יכול/ה להיות מאושר/ת באמת:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="das-q6" value="1" required> לא מסכים כלל</label>
+                                            <label class="option-label"><input type="radio" name="das-q6" value="2"> מסכים מעט</label>
+                                            <label class="option-label"><input type="radio" name="das-q6" value="3"> בינוני</label>
+                                            <label class="option-label"><input type="radio" name="das-q6" value="4"> מסכים</label>
+                                            <label class="option-label"><input type="radio" name="das-q6" value="5"> מסכים מאוד</label>
+                                        </div>
+                                    </div>
+                                    <!-- Worthlessness / Perfectionism -->
+                                    <div class="q-item">
+                                        <div class="q-text">7. אם איני מצליח/ה בצורה מושלמת ("הכל או כלום"), משמעות הדבר שנכשלתי לחלוטין:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="das-q7" value="1" required> לא מסכים כלל</label>
+                                            <label class="option-label"><input type="radio" name="das-q7" value="2"> מסכים מעט</label>
+                                            <label class="option-label"><input type="radio" name="das-q7" value="3"> בינוני</label>
+                                            <label class="option-label"><input type="radio" name="das-q7" value="4"> מסכים</label>
+                                            <label class="option-label"><input type="radio" name="das-q7" value="5"> מסכים מאוד</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">8. הערך שלי כאדם תלוי ישירות בהישגים, במשמעת העצמית או במראה שלי:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="das-q8" value="1" required> לא מסכים כלל</label>
+                                            <label class="option-label"><input type="radio" name="das-q8" value="2"> מסכים מעט</label>
+                                            <label class="option-label"><input type="radio" name="das-q8" value="3"> בינוני</label>
+                                            <label class="option-label"><input type="radio" name="das-q8" value="4"> מסכים</label>
+                                            <label class="option-label"><input type="radio" name="das-q8" value="5"> מסכים מאוד</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">9. כשאני עושה טעות או סוטה מתכנית, אני שווה פחות מאחרים:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="das-q9" value="1" required> לא מסכים כלל</label>
+                                            <label class="option-label"><input type="radio" name="das-q9" value="2"> מסכים מעט</label>
+                                            <label class="option-label"><input type="radio" name="das-q9" value="3"> בינוני</label>
+                                            <label class="option-label"><input type="radio" name="das-q9" value="4"> מסכים</label>
+                                            <label class="option-label"><input type="radio" name="das-q9" value="5"> מסכים מאוד</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">מפה אמונות יסוד ועמדות (DAS)</button>
+                            </form>
+
+                            <div id="dasResults" class="results-box">
+                                <div class="score-badge">
+                                    <span class="score-val" id="dasScoreVal">0</span>
+                                    <span class="score-lbl">מתוך 45</span>
+                                </div>
+                                <h3>פרופיל אמונות היסוד והעמדות שלך</h3>
+                                <p class="results-description" id="dasResultDesc"></p>
+
+                                <div class="subscales-grid">
+                                    <div class="subscale-card">
+                                        <div class="subscale-name">אשכול חוסר אונים / מסוגלות</div>
+                                        <div class="subscale-bar-wrapper"><div class="subscale-bar" id="bar-das-helpless"></div></div>
+                                        <div class="subscale-val" id="val-das-helpless">0 / 15</div>
+                                    </div>
+                                    <div class="subscale-card">
+                                        <div class="subscale-name">אשכול חוסר אהבה / דחייה</div>
+                                        <div class="subscale-bar-wrapper"><div class="subscale-bar" id="bar-das-unlovable"></div></div>
+                                        <div class="subscale-val" id="val-das-unlovable">0 / 15</div>
+                                    </div>
+                                    <div class="subscale-card">
+                                        <div class="subscale-name">אשכול חוסר ערך / פרפקציוניזם</div>
+                                        <div class="subscale-bar-wrapper"><div class="subscale-bar" id="bar-das-worthless"></div></div>
+                                        <div class="subscale-val" id="val-das-worthless">0 / 15</div>
+                                    </div>
+                                </div>
+
+                                <div class="helper-box" style="text-align: right; margin-bottom: 0;">
+                                    <h4>💡 ניסוח אמונת יסוד חלופית בשיטת ג'ודית בק:</h4>
+                                    <p id="dasRecommendation"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BECK 4: BHS-style Hopelessness Scale -->
+                        <div id="beck-bhs" class="beck-panel">
+                            <h4 style="color: var(--primary-dark); font-family: 'Rubik'; font-size: 1.25rem; margin-bottom: 0.4rem;">מדד תקווה והסתכלות לעתיד ברוח סולם בק (BHS)</h4>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">שאלון קצר לבחינת הציפיות מהעתיד (מדד מפתח בשיטת בק לחוסן ותקווה):</p>
+
+                            <form id="bhsForm" onsubmit="calculateBHS(event)">
+                                <div class="q-list">
+                                    <div class="q-item">
+                                        <div class="q-text">1. אני מסתכל/ת קדימה לעתיד מתוך תקווה והתלהבות:</div>
+                                        <div class="options-group">
+                                            <!-- Reverse scored: Yes = 0 hopelessness, No = 1 -->
+                                            <label class="option-label"><input type="radio" name="bhs-q1" value="0" required> נכון</label>
+                                            <label class="option-label"><input type="radio" name="bhs-q1" value="1"> לא נכון</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">2. עדיף שאוותר כי אין טעם לנסות לשנות דברים בעתיד:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bhs-q2" value="1" required> נכון</label>
+                                            <label class="option-label"><input type="radio" name="bhs-q2" value="0"> לא נכון</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">3. גם כשקשה, אני יודע/ת שהמצב ישתפר ולא יישאר כך לתמיד:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bhs-q3" value="0" required> נכון</label>
+                                            <label class="option-label"><input type="radio" name="bhs-q3" value="1"> לא נכון</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">4. העתיד נראה לי מעורפל, חסר בהירות ומאיים:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bhs-q4" value="1" required> נכון</label>
+                                            <label class="option-label"><input type="radio" name="bhs-q4" value="0"> לא נכון</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">5. אני מאמין/ה שאצליח להשיג את הדברים שחשובים לי באמת:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bhs-q5" value="0" required> נכון</label>
+                                            <label class="option-label"><input type="radio" name="bhs-q5" value="1"> לא נכון</label>
+                                        </div>
+                                    </div>
+                                    <div class="q-item">
+                                        <div class="q-text">6. נדמה לי שלא משנה מה אעשה, שום דבר לא ילך לטובתי:</div>
+                                        <div class="options-group">
+                                            <label class="option-label"><input type="radio" name="bhs-q6" value="1" required> נכון</label>
+                                            <label class="option-label"><input type="radio" name="bhs-q6" value="0"> לא נכון</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">חשב מדד תקווה לעתיד (BHS)</button>
+                            </form>
+
+                            <div id="bhsResults" class="results-box">
+                                <div class="score-badge">
+                                    <span class="score-val" id="bhsScoreVal">0 / 6</span>
+                                    <span class="score-lbl">מדד חוסר תקווה</span>
+                                </div>
+                                <h3 id="bhsLevelTitle">תמונת מצב</h3>
+                                <p class="results-description" id="bhsResultDesc"></p>
+                                <div class="helper-box" style="text-align: right; margin-bottom: 0;">
+                                    <h4>💡 כלי CBT לחיזוק תחושת תקווה ומסוגלות:</h4>
+                                    <p id="bhsRecommendation"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BECK 5: Judith Beck Thought Record, Core Belief & Action Plan Worksheet -->
+                        <div id="beck-worksheet" class="beck-panel">
+                            <h4 style="color: var(--primary-dark); font-family: 'Rubik'; font-size: 1.25rem; margin-bottom: 0.4rem;">דף עבודה מובנה: בחינת מחשבות, אמונת יסוד ותכנית פעולה (ג'ודית בק)</h4>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">הכלי המרכזי מהספר <em>"טיפול קוגניטיבי התנהגותי: יסודות ויישום"</em> לבחינת ראיות, ניסוח תגובה מאוזנת ויצירת כרטיסיית התמודדות (Coping Card).</p>
+
+                            <form id="beckWorksheetForm" onsubmit="saveBeckWorksheet(event)">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="bwSituation">1. המצב / האירוע המפעיל</label>
+                                        <input type="text" id="bwSituation" required placeholder="מה קרה? היכן ומתי?">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bwCoreBelief">אמונת יסוד קשורה (המשגה קוגניטיבית)</label>
+                                        <select id="bwCoreBelief">
+                                            <option value="חוסר אונים / איני מסוגל/ת">חוסר אונים ("איני מסוגל/ת / חלש/ה")</option>
+                                            <option value="חוסר אהבה / דחייה">חוסר אהבה ("איני ראוי/ה לאהבה / ידחו אותי")</option>
+                                            <option value="חוסר ערך / איני טוב/ה מספיק">חוסר ערך ("איני טוב/ה מספיק / פגום/ה")</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="bwAutoThought">2. המחשבה האוטומטית שעלתה</label>
+                                        <textarea id="bwAutoThought" rows="2" required placeholder="איזה משפט או תמונה עברו בראש?"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bwBeliefBefore">מידת האמונה במחשבה לפני הבחינה (%)</label>
+                                        <input type="text" id="bwBeliefBefore" value="85%" placeholder="לדוגמה: 85%">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="bwEvidenceFor">3. ראיות שתומכות במחשבה (עובדות)</label>
+                                        <textarea id="bwEvidenceFor" rows="2" placeholder="אילו עובדות אובייקטיביות תומכות בה?"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bwEvidenceAgainst">4. ראיות שסותרות את המחשבה</label>
+                                        <textarea id="bwEvidenceAgainst" rows="2" required placeholder="אילו עובדות מראות שהמחשבה אינה מדויקת במלואה?"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="bwBalancedResponse">5. תגובה מאוזנת ומסתגלת (Balanced Response)</label>
+                                        <textarea id="bwBalancedResponse" rows="2" required placeholder="מהי ראייה מציאותית וחומלת יותר של המצב?"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bwBeliefAfter">מידת האמונה במחשבה הישנה כעת (%)</label>
+                                        <input type="text" id="bwBeliefAfter" value="35%" placeholder="לדוגמה: 35%">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="bwActionPlan">6. תכנית פעולה קונקרטית לשבוע הקרוב (Beck Action Plan)</label>
+                                    <textarea id="bwActionPlan" rows="2" required placeholder="מה הצעד המעשי שאעשה כשאיתקל במצב דומה (למשל: אקרא את הכרטיסייה, אחכה 10 דקות, אפעל לפי ערך...)?"></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">שמור דף עבודה והפק כרטיסיית התמודדות</button>
+                            </form>
+
+                            <div id="beckWorksheetArchive" style="margin-top: 2rem;">
+                                <!-- Saved worksheets & coping cards rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 5: BIBLIOGRAPHY & RESOURCES -->
+            <section id="resources" class="page">
+                <div class="section-header">
+                    <h2>ספרייה מקצועית וביבליוגרפיה</h2>
+                    <p>מאמרים קצרים המנגישים את הרקע המדעי, ומקורות מומלצים להרחבת הדעת בנושאי CBT ואכילה רגשית.</p>
+                </div>
+
+                <div class="resources-intro">
+                    <h3>CBT ואכילה רגשית: המנגנון הטיפולי</h3>
+                    <p>בטיפול קוגניטיבי התנהגותי (CBT) אנו בוחנים את יחסי הגומלין בין מחשבות, רגשות, תחושות גוף והתנהגויות. באכילה רגשית, המעגל לרוב מתחיל באירוע מעורר לחץ או רגש לא נעים. הפרשנות האוטומטית לאירוע ("אני לא יכול להתמודד עם זה", "מגיע לי פיצוי") מייצרת רגש שלילי בעוצמה גבוהה, והתגובה המיידית היא פנייה לאוכל ככלי לוויסות רגשי מהיר.</p>
+                    
+                    <div class="theory-block">
+                        <h4>רעב רגשי מול רעב פיזיולוגי</h4>
+                        <p>רעב פיזי מתפתח בהדרגה, מורגש פיזית בבטן, ויכול לבוא על סיפוקו ממגוון סוגי מזון. רעב רגשי, לעומת זאת, מופיע בפתאומיות, מתבטא בדרך כלל בחשק עז למזון ספציפי (בעל אחוז גבוה של סוכר ושומן), אינו תלוי בזמן שחלף מאז הארוחה האחרונה, ופעמים רבות גורר אחריו רגשות אשם וחרטה.</p>
+                    </div>
+                </div>
+
+                <h3 style="font-family: 'Rubik'; color: var(--primary-dark); margin-bottom: 1.5rem;">ספרות מקצועית מומלצת</h3>
+                <div class="biblio-list">
+                    <!-- Book 1 -->
+                    <div class="biblio-item">
+                        <div class="biblio-title">Overcoming Binge Eating (להתגבר על אכילה זללנית)</div>
+                        <div class="biblio-author">Christopher G. Fairburn (2013)</div>
+                        <div class="biblio-desc">ספר היסוד לפיתוח מודל הטיפול באכילה כפייתית וזללנית בגישת CBT. הספר מציג תוכנית מובנית שלב-אחר-שלב לעזרה עצמית המיושמת בהצלחה בכל העולם.</div>
+                        <a href="https://www.guilford.com/books/Overcoming-Binge-Eating/Christopher-Fairburn/9781572305618" target="_blank" class="biblio-link"><i class="fa-solid fa-square-arrow-up-right"></i> קישור לרכישה/מידע נוסף</a>
+                    </div>
+
+                    <!-- Book 2 -->
+                    <div class="biblio-item">
+                        <div class="biblio-title">Mindful Eating: A Guide to Rediscovering a Healthy and Joyful Relationship with Food</div>
+                        <div class="biblio-author">Jan Chozen Bays (2009)</div>
+                        <div class="biblio-desc">מדריך המשלב תרגילי מיינדפולנס ואכילה קשובה כדי לחזור ולהקשיב לחכמת הגוף, תוך הבחנה ב-7 סוגי רעב שונים המניעים אותנו לאכול.</div>
+                        <a href="https://www.shambhala.com/mindful-eating.html" target="_blank" class="biblio-link"><i class="fa-solid fa-square-arrow-up-right"></i> קישור לרכישה/מידע נוסף</a>
+                    </div>
+
+                    <!-- Book 3 -->
+                    <div class="biblio-item">
+                        <div class="biblio-title">The Emotional Eating Scale: Development and Validation (מחקר מדעי)</div>
+                        <div class="biblio-author">Arnow, B., Kenardy, J., & Agras, W. S. (1995)</div>
+                        <div class="biblio-desc">המאמר המדעי שתיקף את שאלון ה-Emotional Eating Scale (EES) ומדד את הדחף לאכול בעקבות שלושה רגשות מובחנים: כעס/תסכול, חרדה, ועצב.</div>
+                        <a href="https://pubmed.ncbi.nlm.nih.gov/7740464/" target="_blank" class="biblio-link"><i class="fa-solid fa-square-arrow-up-right"></i> קישור לקריאת תקציר המאמר המדעי</a>
+                    </div>
+
+                    <!-- Book 4: Judith S. Beck -->
+                    <div class="biblio-item">
+                        <div class="biblio-title">טיפול קוגניטיבי התנהגותי: יסודות ויישום (Cognitive Behavior Therapy: Basics and Beyond)</div>
+                        <div class="biblio-author">Judith S. Beck (2020 / הוצאת אח)</div>
+                        <div class="biblio-desc">ספר היסוד המרכזי של מכון בק להכשרת מטפלים ב-CBT. מפרט את מודל ההמשגה הקוגניטיבית (אמונות יסוד, אמונות ביניים ומחשבות אוטומטיות), הערכת מצב רוח וחרדה (BDI/BAI), דפי עבודה לבחינת מחשבות, כרטיסיות התמודדות ותכניות פעולה.</div>
+                        <a href="https://beckinstitute.org/product/cognitive-behavior-therapy-basics-and-beyond-3rd-edition/" target="_blank" class="biblio-link"><i class="fa-solid fa-square-arrow-up-right"></i> קישור למידע במכון בק (Beck Institute)</a>
+                    </div>
+
+                    <!-- Book 5: Aaron Beck Scales -->
+                    <div class="biblio-item">
+                        <div class="biblio-title">סולמות בק הקליניים להערכה ומעקב (BDI-II, BAI, BHS, DAS)</div>
+                        <div class="biblio-author">Beck, A. T., Steer, R. A., & Brown, G. K.</div>
+                        <div class="biblio-desc">סולמות הדיווח העצמי המתוקפים של פרופ' אהרון בק ומכון בק למדידת חומרת תסמיני דיכאון, חרדה, חוסר תקווה ועמדות דיספונקציונליות לצורך מעקב מדיד אחר תוצאות הטיפול.</div>
+                        <a href="https://beckinstitute.org/cbt-resources/" target="_blank" class="biblio-link"><i class="fa-solid fa-square-arrow-up-right"></i> מאגר משאבי מכון בק</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 6: CONTACT -->
+            <section id="contact" class="page">
+                <div class="section-header">
+                    <h2>צור קשר וקביעת פגישה</h2>
+                    <p>פנו לקביעת שיחת ייעוץ ראשונית או לשאלות נוספות לגבי הכלים הטיפוליים באתר.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Form Card -->
+                    <div class="form-card">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary-dark); font-family: 'Rubik';">השאירו פרטים ונחזור אליכם</h3>
+                        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <label for="contactName">שם מלא</label>
+                                <input type="text" id="contactName" required placeholder="שמכם המלא">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contactPhone">מספר טלפון</label>
+                                    <input type="tel" id="contactPhone" required placeholder="050-1234567">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactEmail">כתובת אימייל</label>
+                                    <input type="email" id="contactEmail" required placeholder="name@domain.com">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMsg">תוכן ההודעה</label>
+                                <textarea id="contactMsg" rows="4" required placeholder="כיצד נוכל לעזור לך?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">שלח הודעה</button>
+                        </form>
+                    </div>
+
+                    <!-- Contact details -->
+                    <div class="contact-info">
+                        <h3>פרטי קשר ישירים</h3>
+                        <p>ניתן ליצור קשר ישיר לקבלת מענה מהיר בדרכים הבאות:</p>
+                        
+                        <div class="contact-method">
+                            <div class="method-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div class="method-details">
+                                <h4>טלפון נייד</h4>
+                                <a href="tel:0501234567">050-1234567</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="method-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div class="method-details">
+                                <h4>דואר אלקטרוני</h4>
+                                <a href="mailto:diana.cbt.clinic@gmail.com">diana.cbt.clinic@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="method-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="method-details">
+                                <h4>כתובת הקליניקה</h4>
+                                <p style="margin-bottom: 0;">רחוב הרצל 10, תל אביב</p>
+                            </div>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="https://wa.me/972501234567?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%93%D7%99%D7%90%D7%A0%D7%94%2C%20%D7%90%D7%A9%D7%9D%D7%97%20%D7%9C%D7%A4%D7%A0%D7%95%D7%AA%20%D7%91%D7%A7%D7%A9%D7%A8%20%D7%9C%D7%98%D7%99%D7%A4%D7%95%D7%9C%20CBT%20%D7%95%D7%90%D7%9B%D7%99%D7%9C%D7%94%20%D7%A8%D7%92%D7%A9%D7%99%D7%AA" target="_blank" class="social-btn whatsapp" title="פניה מהירה ב-WhatsApp">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </a>
+                            <a href="mailto:diana.cbt.clinic@gmail.com" class="social-btn" style="background-color: var(--primary-color);" title="שליחת מייל">
+                                <i class="fa-regular fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">דיאנה דבורקין | CBT ואכילה רגשית</div>
+            <div class="footer-copy">כל הזכויות שמורות &copy; 2026. המידע באתר אינו מחליף ייעוץ רפואי או פסיכולוגי פרטני.</div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
