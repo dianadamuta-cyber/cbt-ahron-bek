@@ -29,6 +29,7 @@
                 <li class="nav-item" data-page="mood"><a onclick="switchPage('mood')">יומן מצב רוח</a></li>
                 <li class="nav-item" data-page="efrat"><a onclick="switchPage('efrat')">יומן אפר"ת</a></li>
                 <li class="nav-item" data-page="diagnostics"><a onclick="switchPage('diagnostics')">שאלונים ואבחון</a></li>
+                <li class="nav-item" data-page="roadmap"><a onclick="switchPage('roadmap')">מפה טיפולית</a></li>
                 <li class="nav-item" data-page="resources"><a onclick="switchPage('resources')">ספרייה ומקורות</a></li>
                 <li class="nav-item" data-page="contact"><a onclick="switchPage('contact')">צור קשר</a></li>
             </ul>
@@ -78,6 +79,32 @@
                         <span class="card-icon"><i class="fa-solid fa-clipboard-list"></i></span>
                         <h3>שאלוני אבחון, מוטיבציה וג'ודית בק</h3>
                         <p>מלאו שאלון אינטק, EES, אכילה קשובה, שאלון מוטיבציה לשינוי, כלי מדידה והתמדה, וכל שאלוני ה-CBT לפי שיטת ג'ודית בק.</p>
+                    </div>
+                    <div class="card" onclick="switchPage('roadmap')" style="cursor: pointer;">
+                        <span class="card-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+                        <h3>מפה טיפולית – 20 מפגשים</h3>
+                        <p>תוכנית CBT ומיינדפולנס מובנית ל-20 מפגשים לאכילה רגשית וויסות רגשי, כולל מעקב התקדמות, הערות וחיבור ישיר לכלי האתר.</p>
+                    </div>
+                </div>
+
+                <!-- Mindfulness & Calm Breathing Showcase -->
+                <div class="mindfulness-showcase">
+                    <div class="mindfulness-content">
+                        <span class="mindfulness-badge"><i class="fa-solid fa-spa"></i> מיינדפולנס וויסות רגשי</span>
+                        <h3>רגע של עצירה: נשימה, פוקוס ושלווה</h3>
+                        <p>בין הרגש שעולה לבין הדחף האוטומטי לאכול קיים מרחב של בחירה. כמה נשימות איטיות ומודעות מסייעות להרגיע את מערכת העצבים, להחזיר פוקוס לכאן ועכשיו ולפגוש את התחושות הפנימיות ברוגע ובחמלה.</p>
+                        <div class="mindfulness-pillars">
+                            <span class="pillar-chip"><i class="fa-solid fa-wind"></i> נשימה מודעת (4-4-6)</span>
+                            <span class="pillar-chip"><i class="fa-solid fa-bullseye"></i> פוקוס בכאן ועכשיו</span>
+                            <span class="pillar-chip"><i class="fa-solid fa-feather"></i> רוגע ושלווה פנימית</span>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="switchPage('diagnostics'); switchQuestTab('mindful');">לבוחן אכילה קשובה</button>
+                            <button class="btn btn-secondary" onclick="switchPage('mood')">תיעוד ביומן מצב רוח</button>
+                        </div>
+                    </div>
+                    <div class="mindfulness-media">
+                        <img src="mindfulness_serenity.jpg" alt="מיינדפולנס, נשימה מודעת, פוקוס, רוגע ושלווה על שפת אגם שקט בזריחה" class="mindfulness-image">
                     </div>
                 </div>
             </section>
@@ -494,6 +521,9 @@
                 <!-- SUB-PAGE 3: MINDFUL EATING MINI-TEST -->
                 <div id="quest-mindful" class="quest-content">
                     <div class="form-card" style="max-width: 800px; margin: 0 auto;">
+                        <div class="mindful-quest-banner">
+                            <img src="mindfulness_serenity.jpg" alt="מיינדפולנס, נשימה רגועה ושלווה" class="mindful-quest-banner-img">
+                        </div>
                         <h3 style="color: var(--primary-dark); font-family: 'Rubik'; margin-bottom: 1rem;">בוחן אכילה קשובה מהיר (Mindful Eating)</h3>
                         <p style="color: var(--text-muted); margin-bottom: 2rem;">מלאו את השאלון הקצר הבא כדי להבין את רמת המודעות שלכם לחיווי רעב ושובע פיזיולוגיים לעומת אכילה אוטומטית:</p>
                         
@@ -1340,6 +1370,57 @@
                         </div>
                     </div>
                 </div>
+            </section>
+
+            <!-- PAGE 4.5: THERAPEUTIC ROADMAP (20 SESSIONS) -->
+            <section id="roadmap" class="page">
+                <div class="section-header">
+                    <h2>מפה טיפולית: 20 מפגשים</h2>
+                    <p>תוכנית CBT, מיינדפולנס וויסות רגשי מובנית להתמודדות עם אכילה רגשית — מחולקת ל-5 שלבים קליניים עם מעקב התקדמות, הערות אישיות וקישורים ישירים לכלי האתר.</p>
+                </div>
+
+                <!-- Progress & Checkpoints Overview -->
+                <div class="roadmap-progress-card">
+                    <div class="roadmap-progress-top">
+                        <div>
+                            <span class="mindfulness-badge" style="margin-bottom: 0.5rem;"><i class="fa-solid fa-route"></i> מסלול טיפולי מבוסס-ראיות</span>
+                            <h3>מעקב התקדמות אישי בתהליך</h3>
+                        </div>
+                        <div class="roadmap-progress-stats">
+                            <span class="roadmap-progress-count" id="roadmapProgressCount">0 / 20 מפגשים</span>
+                            <span class="roadmap-progress-pct" id="roadmapProgressPct">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-bar-track">
+                        <div class="roadmap-bar-fill" id="roadmapProgressBar" style="width: 0%;"></div>
+                    </div>
+
+                    <div class="roadmap-checkpoints">
+                        <div class="checkpoint-pill"><i class="fa-solid fa-flag-checkered"></i> <strong>מפגשים 1–2:</strong> מדידת קו בסיס (אינטק, EES, בק)</div>
+                        <div class="checkpoint-pill"><i class="fa-solid fa-compass"></i> <strong>מפגש 10:</strong> בדיקת אמצע דרך ודיוק יעדים</div>
+                        <div class="checkpoint-pill"><i class="fa-solid fa-award"></i> <strong>מפגשים 18–20:</strong> הערכה מחדש ומניעת הישנות</div>
+                    </div>
+
+                    <div class="roadmap-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="resetRoadmapProgress()">
+                            <i class="fa-solid fa-rotate-left"></i> איפוס סימוני התקדמות
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phase Filter Tabs -->
+                <div class="roadmap-phase-nav" id="roadmapPhaseNav">
+                    <button type="button" class="roadmap-phase-btn active" data-phase="all" onclick="filterRoadmapPhase('all')">הכל (20 מפגשים)</button>
+                    <button type="button" class="roadmap-phase-btn" data-phase="1" onclick="filterRoadmapPhase('1')">שלב א׳: אבחון (1–4)</button>
+                    <button type="button" class="roadmap-phase-btn" data-phase="2" onclick="filterRoadmapPhase('2')">שלב ב׳: מיינדפולנס (5–8)</button>
+                    <button type="button" class="roadmap-phase-btn" data-phase="3" onclick="filterRoadmapPhase('3')">שלב ג׳: קוגניטיבי (9–12)</button>
+                    <button type="button" class="roadmap-phase-btn" data-phase="4" onclick="filterRoadmapPhase('4')">שלב ד׳: ויסות רגשי (13–16)</button>
+                    <button type="button" class="roadmap-phase-btn" data-phase="5" onclick="filterRoadmapPhase('5')">שלב ה׳: שימור ופרידה (17–20)</button>
+                </div>
+
+                <!-- Sessions Container (Rendered via JS) -->
+                <div id="roadmapContainer" class="roadmap-container"></div>
             </section>
 
             <!-- PAGE 5: BIBLIOGRAPHY & RESOURCES -->

@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     displayEfratLogs();
     displayAdherenceDashboard();
     displayBeckWorksheets();
+    renderTherapeuticRoadmap();
 
     // Option Labels Click Handlers for Radio Buttons (Select styling)
     setupQuestionnaireOptions();
@@ -1281,4 +1282,386 @@ function handleContactSubmit(event) {
     document.getElementById('contactForm').reset();
     
     showToast('הודעתך נשלחה בהצלחה! נציג יחזור אליך בהקדם.');
+}
+
+/* ==========================================
+   5. THERAPEUTIC ROADMAP (20 SESSIONS)
+   ========================================== */
+
+let activeRoadmapPhase = 'all';
+
+const THERAPEUTIC_ROADMAP_PHASES = [
+    {
+        id: '1',
+        title: 'שלב א׳: היכרות, אבחון והבנת המנגנון',
+        range: 'מפגשים 1–4',
+        goal: 'ביסוס קשר טיפולי בטוח ונטול שיפוטיות, המשגה ראשונית והנחת תשתית תזונתית ורגשית יציבה.',
+        sessions: [
+            {
+                num: 1,
+                title: 'אינטק, ברית טיפולית והצבת מטרות',
+                goals: 'היכרות, מיפוי היסטוריית אכילה ודיאטות, תיאום ציפיות, הצגת מודל ה-CBT והגדרת 3 יעדים מדידים.',
+                tools: 'ראיון קליני, חוזה טיפולי, שאלון מוטיבציה לשינוי.',
+                homework: 'מילוי שאלון אינטק ושאלון מוטיבציה לשינוי באתר.',
+                links: [
+                    { label: 'שאלון אינטק', page: 'diagnostics', tab: 'intake', icon: 'fa-clipboard-list' },
+                    { label: 'מוטיבציה לשינוי', page: 'diagnostics', tab: 'motivation', icon: 'fa-bolt' }
+                ]
+            },
+            {
+                num: 2,
+                title: 'פסיכוחינוך: מעגל האכילה הרגשית',
+                goals: 'הבנת ההבדל בין רעב פיזיולוגי לרעב רגשי ומיפוי הרגשות הדומיננטיים המפעילים דחף (כעס, חרדה, עצב).',
+                tools: 'מודל מחשבה–רגש–גוף–התנהגות ואבחון EES.',
+                homework: 'תחילת רישום יומיומי ביומן מצב רוח (התבוננות ללא שיפוטיות).',
+                links: [
+                    { label: 'שאלון EES', page: 'diagnostics', tab: 'ees', icon: 'fa-chart-column' },
+                    { label: 'יומן מצב רוח', page: 'mood', tab: null, icon: 'fa-face-smile' }
+                ]
+            },
+            {
+                num: 3,
+                title: 'ייצוב אכילה וסולם רעב–שובע',
+                goals: 'פירוק "מעגל הדיאטה–חסך–פיצוי" וביסוס אכילה סדירה (CBT-E) למניעת רעב קיצוני המתחזה לדחף רגשי.',
+                tools: 'סולם רעב–שובע (1–10) ותכנון עוגני ארוחות יומיים.',
+                homework: 'תיעוד רמת רעב לפני ואחרי ארוחה אחת ביום ושמירה על מרווחים סבירים.',
+                links: [
+                    { label: 'ספרייה ותיאוריה', page: 'resources', tab: null, icon: 'fa-book-open' }
+                ]
+            },
+            {
+                num: 4,
+                title: 'מיפוי טריגרים אישיים ושעות סיכון',
+                goals: 'זיהוי דפוסים חוזרים מיומני השבועיים הראשונים: מקומות, זמנים (ערב/לילה), מצבים ומחשבות מקדימות.',
+                tools: 'מפת טריגרים אישית (חיצוניים ופנימיים) וכלי מדידה והתמדה.',
+                homework: 'סימון 3 "נקודות חמות" שבועיות ומעקב התמדה באתר.',
+                links: [
+                    { label: 'מדידה והתמדה', page: 'diagnostics', tab: 'adherence', icon: 'fa-list-check' }
+                ]
+            }
+        ]
+    },
+    {
+        id: '2',
+        title: 'שלב ב׳: מיינדפולנס, נשימה וויסות גופני',
+        range: 'מפגשים 5–8',
+        goal: 'יצירת מרווח בין הגירוי הרגשי לתגובה האוטומטית דרך קרקוע, נשימה ונוכחות בכאן ועכשיו.',
+        sessions: [
+            {
+                num: 5,
+                title: 'עצירה מודעת ונשימת ויסות',
+                goals: 'לימוד הפעלת המערכת הפאראסימפתטית בזמן עוררות ויצירת הרגל של "עצירת 60 שניות" לפני פנייה למזון.',
+                tools: 'טכניקת STOP, נשימת ויסות 4-4-6 וקרקוע 5-4-3-2-1.',
+                homework: 'תרגול יומי של 3 דקות נשימה 4-4-6 (גם בזמן רגיעה וגם בעליית דחף).',
+                links: [
+                    { label: 'מרחב מיינדפולנס', page: 'home', tab: null, icon: 'fa-spa' }
+                ]
+            },
+            {
+                num: 6,
+                title: 'אכילה קשובה ו-7 סוגי הרעב',
+                goals: 'אבחנה בין רעב עיניים, אף, פה, קיבה, תאים, מחשבה ולב; האטת קצב האכילה ונוכחות חושית.',
+                tools: 'בוחן אכילה קשובה ותרגיל טעימה מודעת בחדר.',
+                homework: 'מילוי בוחן אכילה קשובה באתר וארוחה אחת ביום ללא מסכים.',
+                links: [
+                    { label: 'בוחן אכילה קשובה', page: 'diagnostics', tab: 'mindful', icon: 'fa-leaf' }
+                ]
+            },
+            {
+                num: 7,
+                title: 'חלון הסיבולת והקשבה לגוף',
+                goals: 'היכרות עם חלון הסיבולת (עוררות-יתר מול תת-עוררות) וזיהוי מוקדם של סימנים גופניים ללחץ, עצב או עייפות.',
+                tools: 'סריקת גוף (Body Scan) ומיפוי תחושות גוף ביומן.',
+                homework: 'תיעוד "תחושות גופניות נלוות" ביומן מצב רוח בזמן אמת.',
+                links: [
+                    { label: 'יומן מצב רוח', page: 'mood', tab: null, icon: 'fa-heart-pulse' }
+                ]
+            },
+            {
+                num: 8,
+                title: 'גלישה על הדחף והשהיית תגובה',
+                goals: 'הבנה פיזיולוגית שדחף רגשי עולה, מגיע לשיא ויורד מעצמו; תרגול שהייה עם אי-נוחות ללא בריחה לאוכל.',
+                tools: 'Urge Surfing, כלל השהייה של 10 דקות ותיבת עזרה ראשונה.',
+                homework: 'הפעלת השהיית 10 דקות + תרגול נשימה לפחות 3 פעמים השבוע בעליית דחף.',
+                links: [
+                    { label: 'מעקב התמדה', page: 'diagnostics', tab: 'adherence', icon: 'fa-wave-square' }
+                ]
+            }
+        ]
+    },
+    {
+        id: '3',
+        title: 'שלב ג׳: עבודה קוגניטיבית – מחשבות ואמונות',
+        range: 'מפגשים 9–12',
+        goal: 'זיהוי ואתגור המחשבות האוטומטיות והאמונות העמוקות שמזינות אכילה רגשית ורגשות אשמה.',
+        sessions: [
+            {
+                num: 9,
+                title: 'מודל אפר"ת וזיהוי מחשבות אוטומטיות',
+                goals: 'הפרדה בין עובדות ("מצלמת וידאו") לפרשנות וחשיפת המחשבה המקשרת בין רגש לאוכל.',
+                tools: 'יומן אפר"ת מודרך ושאילת שאלות סוקרטיות.',
+                homework: 'מילוי 3 אירועים בשבוע ביומן אפר"ת באתר.',
+                links: [
+                    { label: 'יומן אפר"ת', page: 'efrat', tab: null, icon: 'fa-arrows-split-up-and-left' }
+                ]
+            },
+            {
+                num: 10,
+                title: 'עיוותי חשיבה ובדיקת אמצע דרך',
+                goals: 'זיהוי מלכודות חשיבה ("הכל או כלום", "כבר הרסתי אז אמשיך", "מגיע לי פיצוי") ובחינת התקדמות אמצע תהליך.',
+                tools: 'רשימת עיוותי חשיבה, איתגור ראיות וסקירת אמצע דרך.',
+                homework: 'זיהוי עיוות חשיבה דומיננטי וכתיבת פרשנות אלטרנטיבית ביומן אפר"ת.',
+                links: [
+                    { label: 'יומן אפר"ת', page: 'efrat', tab: null, icon: 'fa-brain' },
+                    { label: 'מדידה והתמדה', page: 'diagnostics', tab: 'adherence', icon: 'fa-compass' }
+                ]
+            },
+            {
+                num: 11,
+                title: 'המשגה קוגניטיבית ואמונות יסוד (ג׳ודית בק)',
+                goals: 'העמקה אל אמונות ביניים ואמונות יסוד הקשורות לערך עצמי, דימוי גוף, שליטה ופגימות.',
+                tools: 'שאלוני ג׳ודית בק (DAS / המשגה) וטכניקת החץ היורד.',
+                homework: 'עבודה עם דפי ההמשגה והעמדות בלשונית שאלוני ג׳ודית בק.',
+                links: [
+                    { label: 'שאלוני ג׳ודית בק', page: 'diagnostics', tab: 'beck', icon: 'fa-file-lines' }
+                ]
+            },
+            {
+                num: 12,
+                title: 'חמלה עצמית וכרטיסיות התמודדות',
+                goals: 'החלפת השיח הביקורתי והמעניש (שמזין מעגל אשמה–אכילה) בקול פנימי חומל, מציאותי ומייצב.',
+                tools: 'תרגול חמלה עצמית ויצירת כרטיסיות התמודדות (Coping Cards).',
+                homework: 'כתיבת 3–5 כרטיסיות התמודדות אישיות באתר וקריאתן בבוקר ובמצבי לחץ.',
+                links: [
+                    { label: 'כרטיסיות התמודדות (בק)', page: 'diagnostics', tab: 'beck', icon: 'fa-id-card' }
+                ]
+            }
+        ]
+    },
+    {
+        id: '4',
+        title: 'שלב ד׳: מיומנויות ויסות רגשי והתנהגותי',
+        range: 'מפגשים 13–16',
+        goal: 'בניית רפרטואר מגוון של דרכי התמודדות בריאות עם רגשות מאתגרים, צרכים רגשיים וגבולות.',
+        sessions: [
+            {
+                num: 13,
+                title: 'ויסות עוררות גבוהה: לחץ, חרדה וכעס',
+                goals: 'כלים מעשיים להורדת הצפה רגשית ופיזית במהירות בלי לפנות לאוכל כ"משתיק רגשות".',
+                tools: 'הרפיית שרירים הדרגתית (PMR), ויסות פיזיולוגי (TIPP) וכתיבה פורקת.',
+                homework: 'בחירת 2 טכניקות הורדת עוררות ותרגולן ברגעי מתח או כעס.',
+                links: [
+                    { label: 'יומן מצב רוח', page: 'mood', tab: null, icon: 'fa-wind' }
+                ]
+            },
+            {
+                num: 14,
+                title: 'ויסות עוררות נמוכה: עצב, בדידות ושעמום',
+                goals: 'פיענוח הצורך האמיתי שמאחורי הרעב (נחמה, מנוחה, חיבור, גירוי) ובניית "תפריט הזנה רגשי" מגוון.',
+                tools: 'מיפוי צרכים רגשיים ותפריט פעילויות מזינות (לא-אוכל).',
+                homework: 'יישום 2 בחירות מתוך "תפריט ההזנה הרגשי" במהלך השבוע.',
+                links: [
+                    { label: 'מעקב התמדה', page: 'diagnostics', tab: 'adherence', icon: 'fa-heart' }
+                ]
+            },
+            {
+                num: 15,
+                title: 'גבולות, אסרטיביות והפחתת ריצוי',
+                goals: 'זיהוי הקשר בין אכילה רגשית לבין קושי להציב גבולות, ריצוי-יתר או צבירת כעס שקט במערכות יחסים.',
+                tools: 'תקשורת אסרטיבית (משפטי "אני", DEAR MAN) ומשחק תפקידים.',
+                homework: 'הצבת גבול קטן ומכבד אחד השבוע ותיעוד התחושה לאחריו ביומן אפר"ת.',
+                links: [
+                    { label: 'יומן אפר"ת', page: 'efrat', tab: null, icon: 'fa-comments' }
+                ]
+            },
+            {
+                num: 16,
+                title: 'ניהול מצבי סיכון וניסויים התנהגותיים',
+                goals: 'היערכות מראש למצבים מאתגרים (אכילה לילית, סופי שבוע, אירועים, עומס בעבודה) ועיצוב סביבה תומכת.',
+                tools: 'תכנית "אם–אז" (Implementation Intentions) וניסוי התנהגותי.',
+                homework: 'ביצוע ניסוי התנהגותי אחד במצב סיכון ידוע ותיעוד המסקנות.',
+                links: [
+                    { label: 'שאלוני ג׳ודית בק', page: 'diagnostics', tab: 'beck', icon: 'fa-flask' }
+                ]
+            }
+        ]
+    },
+    {
+        id: '5',
+        title: 'שלב ה׳: הטמעה, מניעת הישנות ופרידה',
+        range: 'מפגשים 17–20',
+        goal: 'חיזוק עצמאות המטופל/ת, התמודדות בריאה עם מעידות ושימור ההישגים לטווח ארוך.',
+        sessions: [
+            {
+                num: 17,
+                title: 'ניהול מעידות ושבירת מעגל האשמה',
+                goals: 'הבחנה בין "מעידה נקודתית" (Lapse) ל"נפילה מלאה" (Relapse) ופיתוח פרוטוקול חזרה רגועה לשגרה.',
+                tools: 'ניתוח מעידה כמידע למידתי ופרוטוקול חמלה וחזרה לארוחה הבאה.',
+                homework: 'ניסוח "מכתב חירום לעצמי" ליום קשה ושמירתו ככרטיסיית התמודדות.',
+                links: [
+                    { label: 'כרטיסיות התמודדות', page: 'diagnostics', tab: 'beck', icon: 'fa-shield-heart' }
+                ]
+            },
+            {
+                num: 18,
+                title: 'מדידה מחדש והערכת התקדמות',
+                goals: 'השוואה אובייקטיבית בין תחילת הטיפול להיום: ירידה בתדירות/עוצמת האכילה הרגשית ועלייה בוויסות ובאכילה קשובה.',
+                tools: 'מילוי חוזר של EES, אכילה קשובה ושאלוני בק.',
+                homework: 'סקירת סיכום ההתקדמות וזיהוי 3 שינויים מרכזיים שנרכשו.',
+                links: [
+                    { label: 'שאלון EES', page: 'diagnostics', tab: 'ees', icon: 'fa-chart-line' },
+                    { label: 'אכילה קשובה', page: 'diagnostics', tab: 'mindful', icon: 'fa-leaf' }
+                ]
+            },
+            {
+                num: 19,
+                title: 'בניית תוכנית תחזוקה ומניעת הישנות',
+                goals: 'גיבוש "ספר הוראות אישי": נורות אזהרה מוקדמות (עייפות, דילוג על ארוחות, בידוד), ארגז כלים מהיר ורשת תמיכה.',
+                tools: 'תוכנית מניעת הישנות (Relapse Prevention Plan).',
+                homework: 'הכנת סיכום אישי של ארגז הכלים המועדפים לשמירה נגישה.',
+                links: [
+                    { label: 'מדידה והתמדה', page: 'diagnostics', tab: 'adherence', icon: 'fa-toolbox' }
+                ]
+            },
+            {
+                num: 20,
+                title: 'סיכום, חגיגת הישגים ופרידה מיטיבה',
+                goals: 'עיבוד המסע הטיפולי, ביסוס הזהות החדשה ("מטפלת של עצמי"), קביעת צ׳ק-אין חודשי ואפשרות למפגשי בוסטר.',
+                tools: 'טקס סיכום ופרידה ותיאום פגישת מעקב עתידית לפי צורך.',
+                homework: 'המשך שימוש חופשי בכלי האתר וביצוע בדיקה עצמית חודשית.',
+                links: [
+                    { label: 'צור קשר למפגש בוסטר', page: 'contact', tab: null, icon: 'fa-calendar-check' }
+                ]
+            }
+        ]
+    }
+];
+
+function getRoadmapCompleted() {
+    try {
+        return JSON.parse(localStorage.getItem('cbt_roadmap_completed') || '[]');
+    } catch {
+        return [];
+    }
+}
+
+function getRoadmapNotes() {
+    try {
+        return JSON.parse(localStorage.getItem('cbt_roadmap_notes') || '{}');
+    } catch {
+        return {};
+    }
+}
+
+function filterRoadmapPhase(phaseId) {
+    activeRoadmapPhase = phaseId;
+    document.querySelectorAll('.roadmap-phase-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-phase') === phaseId);
+    });
+    renderTherapeuticRoadmap();
+}
+
+function toggleRoadmapSession(sessionNum) {
+    const completed = new Set(getRoadmapCompleted());
+    if (completed.has(sessionNum)) {
+        completed.delete(sessionNum);
+    } else {
+        completed.add(sessionNum);
+        showToast(`מפגש ${sessionNum} סומן כהושלם ✓`, 'success');
+    }
+    localStorage.setItem('cbt_roadmap_completed', JSON.stringify(Array.from(completed)));
+    renderTherapeuticRoadmap();
+}
+
+function saveRoadmapNote(sessionNum, value) {
+    const notes = getRoadmapNotes();
+    notes[sessionNum] = value;
+    localStorage.setItem('cbt_roadmap_notes', JSON.stringify(notes));
+}
+
+function resetRoadmapProgress() {
+    if (!confirm('האם לאפס את כל סימוני המפגשים שהושלמו? (ההערות האישיות יישמרו)')) {
+        return;
+    }
+    localStorage.removeItem('cbt_roadmap_completed');
+    renderTherapeuticRoadmap();
+    showToast('סימוני ההתקדמות במפה אופסו');
+}
+
+function openRoadmapTool(pageId, tabId) {
+    switchPage(pageId);
+    if (tabId) {
+        switchQuestTab(tabId);
+    }
+}
+
+function renderTherapeuticRoadmap() {
+    const container = document.getElementById('roadmapContainer');
+    if (!container) return;
+
+    const completedList = getRoadmapCompleted();
+    const completedSet = new Set(completedList);
+    const notes = getRoadmapNotes();
+
+    const totalSessions = 20;
+    const doneCount = completedSet.size;
+    const pct = Math.round((doneCount / totalSessions) * 100);
+
+    const countEl = document.getElementById('roadmapProgressCount');
+    const pctEl = document.getElementById('roadmapProgressPct');
+    const barEl = document.getElementById('roadmapProgressBar');
+
+    if (countEl) countEl.textContent = `${doneCount} / ${totalSessions} מפגשים`;
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (barEl) barEl.style.width = `${pct}%`;
+
+    const visiblePhases = activeRoadmapPhase === 'all'
+        ? THERAPEUTIC_ROADMAP_PHASES
+        : THERAPEUTIC_ROADMAP_PHASES.filter(p => p.id === activeRoadmapPhase);
+
+    container.innerHTML = visiblePhases.map(phase => `
+        <div class="roadmap-phase-section">
+            <div class="roadmap-phase-header">
+                <div>
+                    <h3>${escapeHtml(phase.title)}</h3>
+                    <p>${escapeHtml(phase.goal)}</p>
+                </div>
+                <span class="phase-range-tag">${escapeHtml(phase.range)}</span>
+            </div>
+            <div class="sessions-grid">
+                ${phase.sessions.map(session => {
+                    const isDone = completedSet.has(session.num);
+                    const noteVal = notes[session.num] || '';
+                    return `
+                        <div class="session-card ${isDone ? 'completed' : ''}">
+                            <div class="session-card-top">
+                                <span class="session-number-badge">
+                                    <i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-bookmark'}"></i>
+                                    מפגש ${session.num}
+                                </span>
+                                <label class="session-complete-toggle">
+                                    <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleRoadmapSession(${session.num})">
+                                    <span>${isDone ? 'הושלם' : 'סמן כהושלם'}</span>
+                                </label>
+                            </div>
+                            <h4>${escapeHtml(session.title)}</h4>
+                            <div class="session-detail-row"><strong>מטרות ותוכן:</strong> ${escapeHtml(session.goals)}</div>
+                            <div class="session-detail-row"><strong>כלים וטכניקות:</strong> ${escapeHtml(session.tools)}</div>
+                            <div class="session-homework-box"><strong><i class="fa-solid fa-house-chimney-user"></i> תרגול בית:</strong> ${escapeHtml(session.homework)}</div>
+                            <div class="session-tools-row">
+                                ${session.links.map(link => `
+                                    <button type="button" class="session-tool-btn" onclick="openRoadmapTool('${link.page}', ${link.tab ? `'${link.tab}'` : 'null'})">
+                                        <i class="fa-solid ${link.icon}"></i> ${escapeHtml(link.label)}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div class="session-note-wrap">
+                                <textarea class="session-note-input" placeholder="הערות קליניות / אישיות למפגש ${session.num}..." onblur="saveRoadmapNote(${session.num}, this.value)">${escapeHtml(noteVal)}</textarea>
+                            </div>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        </div>
+    `).join('');
 }
