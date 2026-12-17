@@ -1506,7 +1506,7 @@ footer {
     grid-template-columns: 1fr 1.1fr;
     gap: 2.5rem;
     align-items: center;
-    margin-top: 4rem;
+    margin-top: 2rem;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(243, 247, 242, 0.95));
     border: 1px solid var(--border-color);
     border-radius: 22px;
