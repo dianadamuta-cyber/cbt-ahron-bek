@@ -30,6 +30,7 @@
                 <li class="nav-item" data-page="efrat"><a onclick="switchPage('efrat')">יומן אפר"ת</a></li>
                 <li class="nav-item" data-page="diagnostics"><a onclick="switchPage('diagnostics')">שאלונים ואבחון</a></li>
                 <li class="nav-item" data-page="roadmap"><a onclick="switchPage('roadmap')">מפה טיפולית</a></li>
+                <li class="nav-item" data-page="conceptualization"><a onclick="switchPage('conceptualization')">המשגה (ג'ודית בק)</a></li>
                 <li class="nav-item" data-page="resources"><a onclick="switchPage('resources')">ספרייה ומקורות</a></li>
                 <li class="nav-item" data-page="contact"><a onclick="switchPage('contact')">צור קשר</a></li>
             </ul>
@@ -841,6 +842,7 @@
                             <button type="button" class="beck-subtab" data-beck="das" onclick="switchBeckTab('das')">3. עמדות ואמונות יסוד (DAS/CCD)</button>
                             <button type="button" class="beck-subtab" data-beck="bhs" onclick="switchBeckTab('bhs')">4. מדד תקווה ועתיד (BHS)</button>
                             <button type="button" class="beck-subtab" data-beck="worksheet" onclick="switchBeckTab('worksheet')">5. דף מחשבות ותכנית פעולה</button>
+                            <button type="button" class="beck-subtab" onclick="switchPage('conceptualization')">6. טופס המשגה מלא (CCD) ↗</button>
                         </div>
 
                         <!-- BECK 1: BDI-style Depression & Mood Check -->
@@ -1421,6 +1423,344 @@
 
                 <!-- Sessions Container (Rendered via JS) -->
                 <div id="roadmapContainer" class="roadmap-container"></div>
+            </section>
+
+            <!-- PAGE 4.75: JUDITH BECK COGNITIVE CONCEPTUALIZATION (CCD) -->
+            <section id="conceptualization" class="page">
+                <div class="section-header">
+                    <h2>המשגה קוגניטיבית (פרוטוקול ג'ודית בק)</h2>
+                    <p>דיאגרמת המשגה קוגניטיבית מלאה (CCD) לפי ד"ר ג'ודית ס. בק (מהדורה 3 — משולב מסורתי ומוכוון-חוזקות), כולל טופס קליני אינטראקטיבי, דוגמה מלאה ושמירה להדפסה.</p>
+                </div>
+
+                <!-- Inner Tabs: Form vs. Protocol Guide & Example -->
+                <div class="roadmap-phase-nav" id="ccdTabNav">
+                    <button type="button" class="roadmap-phase-btn active" data-ccd-tab="form" onclick="switchCCDTab('form')"><i class="fa-solid fa-file-pen"></i> טופס המשגה למילוי (CCD)</button>
+                    <button type="button" class="roadmap-phase-btn" data-ccd-tab="guide" onclick="switchCCDTab('guide')"><i class="fa-solid fa-diagram-project"></i> פרוטוקול ג'ודית בק ודוגמה קלינית</button>
+                </div>
+
+                <!-- CCD SUB-TAB 1: FILLABLE CLINICAL FORM -->
+                <div id="ccd-tab-form" class="ccd-panel active">
+                    <div class="form-card ccd-form-card">
+                        <div class="ccd-toolbar">
+                            <div>
+                                <span class="mindfulness-badge" style="margin-bottom: 0.4rem;"><i class="fa-solid fa-sitemap"></i> Beck Institute Protocol • 3rd Edition</span>
+                                <h3 style="color: var(--primary-dark); font-family: 'Rubik';">טופס דיאגרמת המשגה קוגניטיבית (CCD)</h3>
+                            </div>
+                            <div class="ccd-toolbar-actions">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="fillCCDExample()">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> טען דוגמה קלינית (אכילה רגשית)
+                                </button>
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="clearCCDForm()">
+                                    <i class="fa-solid fa-eraser"></i> נקה טופס
+                                </button>
+                            </div>
+                        </div>
+
+                        <form id="beckCCDForm" onsubmit="saveBeckCCD(event)">
+                            <!-- Section 1: Client Details & Presenting Problem -->
+                            <div class="ccd-section-block">
+                                <h4 class="ccd-section-title"><span class="ccd-step-num">1</span> פרטים כלליים והקשר קליני</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="ccdClientName">שם / קוד מטופל/ת</label>
+                                        <input type="text" id="ccdClientName" required placeholder="לדוגמה: תמר / מטופלת א׳">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ccdAge">גיל ותאריך עדכון</label>
+                                        <input type="text" id="ccdAge" placeholder="לדוגמה: בת 36 • מפגש 2">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="ccdPresenting">תלונה עיקרית וסיבת הפנייה (Presenting Problem)</label>
+                                        <textarea id="ccdPresenting" rows="2" required placeholder="תיאור הקושי המרכזי, תדירות האכילה הרגשית, עוצמת המצוקה..."></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ccdPrecipitants">גורמים מזרזים נוכחיים (Precipitants)</label>
+                                        <textarea id="ccdPrecipitants" rows="2" placeholder="אירועי חיים, עומס בעבודה, שינויים משפחתיים או טריגרים עדכניים..."></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="ccdBaseline">מדדי קו בסיס (Baseline — BDI / BAI / EES / אכילה קשובה)</label>
+                                    <input type="text" id="ccdBaseline" placeholder="לדוגמה: EES: 3.8 | אכילה קשובה: 9/20 | BDI: 16 | BAI: 14">
+                                </div>
+                            </div>
+
+                            <!-- Section 2: Strength-Based (Beck 3rd Edition) -->
+                            <div class="ccd-section-block ccd-strength-block">
+                                <h4 class="ccd-section-title"><span class="ccd-step-num">2</span> חוזקות, ערכים ושאיפות (Strength-Based CBT – מהדורה 3)</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="ccdStrengths">חוזקות אישיות, משאבים ורשת תמיכה</label>
+                                        <textarea id="ccdStrengths" rows="2" placeholder="יכולות קיימות, הצלחות עבר, אנשים תומכים, תחומי עניין..."></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ccdValues">ערכים מרכזיים ושאיפות (לאן רוצים להגיע?)</label>
+                                        <textarea id="ccdValues" rows="2" placeholder="בריאות, חופש ממחשבות על אוכל, שלווה, נוכחות במשפחה..."></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="ccdAdaptiveBelief">אמונת יסוד אדפטיבית לחיזוק (Positive Core Belief)</label>
+                                    <input type="text" id="ccdAdaptiveBelief" placeholder='לדוגמה: "אני אנושית ומסוגלת לווסת רגשות בדרכים בריאות וחומלות"'>
+                                </div>
+                            </div>
+
+                            <!-- Section 3: Longitudinal Conceptualization -->
+                            <div class="ccd-section-block">
+                                <h4 class="ccd-section-title"><span class="ccd-step-num">3</span> המשגה אורכית (Longitudinal): היסטוריה, אמונות ואסטרטגיות</h4>
+                                <div class="form-group">
+                                    <label for="ccdHistory">נתוני רקע והיסטוריה התפתחותית רלוונטית (Relevant Life History)</label>
+                                    <textarea id="ccdHistory" rows="3" placeholder="חוויות ילדות/התבגרות, מסרים משפחתיים סביב רגשות, ביקורת, אוכל ודימוי גוף..."></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>אשכולות אמונות יסוד פעילים (Core Belief Categories — ג'ודית בק)</label>
+                                    <div class="ccd-checkbox-row">
+                                        <label class="checklist-item"><input type="checkbox" name="ccdCoreCluster" value="חוסר אונים (Helpless)"> חוסר אונים (Helpless)</label>
+                                        <label class="checklist-item"><input type="checkbox" name="ccdCoreCluster" value="חוסר אהבה / דחייה (Unlovable)"> חוסר אהבה (Unlovable)</label>
+                                        <label class="checklist-item"><input type="checkbox" name="ccdCoreCluster" value="חוסר ערך / פגימות (Worthless)"> חוסר ערך (Worthless)</label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="ccdCoreBeliefs">ניסוח אמונות היסוד בלשון המטופל/ת (Core Beliefs)</label>
+                                    <textarea id="ccdCoreBeliefs" rows="2" required placeholder='לדוגמה: "אין לי שליטה", "אני לא טובה מספיק", "איני מסוגלת לשאת רגשות קשים לבד"'></textarea>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="ccdAttitudes">אמונות ביניים – עמדות (Attitudes)</label>
+                                        <input type="text" id="ccdAttitudes" placeholder='לדוגמה: "זה בלתי נסבל להרגיש מתח, ריקנות או אכזבה"'>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ccdRules">אמונות ביניים – כללים וחוקים (Rules)</label>
+                                        <input type="text" id="ccdRules" placeholder='לדוגמה: "אסור לי לאכזב"; "אם חרגתי – היום הרוס"'>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="ccdAssumpPos">הנחה מותנית חיובית ("אם אעשה..., אז...")</label>
+                                        <input type="text" id="ccdAssumpPos" placeholder='לדוגמה: "אם אוכל משהו מתוק – ארגע מיד ואצליח לתפקד"'>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ccdAssumpNeg">הנחה מותנית שלילית ("אם לא..., אז...")</label>
+                                        <input type="text" id="ccdAssumpNeg" placeholder='לדוגמה: "אם לא ארגיע את הלחץ מיד – אתפרק"'>
+                                    </div>
+                                </div>
+
+                                <div class="form-row" style="margin-bottom: 0;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="ccdCopingUnhelpful">אסטרטגיות התמודדות מפצות / משמרות בעיה</label>
+                                        <textarea id="ccdCopingUnhelpful" rows="2" placeholder="אכילה רגשית בערב, ריצוי-יתר, דיאטות 'הכל או כלום', הימנעות מקונפליקט..."></textarea>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="ccdCopingHelpful">אסטרטגיות התמודדות אדפטיביות לפיתוח</label>
+                                        <textarea id="ccdCopingHelpful" rows="2" placeholder="נשימת 4-4-6, גלישה על הדחף, אכילה קשובה, כרטיסיות התמודדות, הצבת גבולות..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Section 4: Cross-Sectional 3 Situations -->
+                            <div class="ccd-section-block">
+                                <h4 class="ccd-section-title"><span class="ccd-step-num">4</span> המשגה רוחבית: דיאגרמת 3 מצבים אופייניים (Cross-Sectional)</h4>
+                                <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.2rem;">מפו עד 3 מצבים חוזרים כדי להדגים את הקשר בין המחשבה האוטומטית, משמעותה העמוקה (אמונת היסוד), הרגש וההתנהגות.</p>
+                                <div class="ccd-situations-grid">
+                                    <!-- Situation 1 -->
+                                    <div class="ccd-sit-card">
+                                        <h5><i class="fa-solid fa-1"></i> מצב אופייני 1</h5>
+                                        <div class="form-group">
+                                            <label for="ccdSit1">מצב (Situation)</label>
+                                            <textarea id="ccdSit1" rows="2" placeholder="מה קרה? מתי ואיפה?"></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ccdAT1">מחשבה אוטומטית (AT)</label>
+                                            <textarea id="ccdAT1" rows="2" placeholder="מה עבר בראש באותו רגע?"></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ccdMeaning1">משמעות המחשבה (Meaning of AT)</label>
+                                            <input type="text" id="ccdMeaning1" placeholder="מה זה אומר עליי? (קשר לאמונת היסוד)">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ccdEmo1">רגש + עוצמה (0–100%)</label>
+                                            <input type="text" id="ccdEmo1" placeholder="לדוגמה: חרדה 80%, בושה 75%">
+                                        </div>
+                                        <div class="form-group" style="margin-bottom: 0;">
+                                            <label for="ccdBeh1">התנהגות + תחושה גופנית</label>
+                                            <textarea id="ccdBeh1" rows="2" placeholder="תגובה התנהגותית וסימנים בגוף..."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <!-- Situation 2 -->
+                                    <div class="ccd-sit-card">
+                                        <h5><i class="fa-solid fa-2"></i> מצב אופייני 2</h5>
+                                        <div class="form-group">
+                                            <label for="ccdSit2">מצב (Situation)</label>
+                                            <textarea id="ccdSit2" rows="2" placeholder="מה קרה? מתי ואיפה?"></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ccdAT2">מחשבה אוטומטית (AT)</label>
+                                            <textarea id="ccdAT2" rows="2" placeholder="מה עבר בראש באותו רגע?"></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ccdMeaning2">משמעות המחשבה (Meaning of AT)</label>
+                                            <input type="text" id="ccdMeaning2" placeholder="מה זה אומר עליי? (קשר לאמונת היסוד)">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ccdEmo2">רגש + עוצמה (0–100%)</label>
+                                            <input type="text" id="ccdEmo2" placeholder="לדוגמה: בדידות 70%, עייפות 80%">
+                                        </div>
+                                        <div class="form-group" style="margin-bottom: 0;">
+                                            <label for="ccdBeh2">התנהגות + תחושה גופנית</label>
+                                            <textarea id="ccdBeh2" rows="2" placeholder="תגובה התנהגותית וסימנים בגוף..."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <!-- Situation 3 -->
+                                    <div class="ccd-sit-card">
+                                        <h5><i class="fa-solid fa-3"></i> מצב אופייני 3</h5>
+                                        <div class="form-group">
+                                            <label for="ccdSit3">מצב (Situation)</label>
+                                            <textarea id="ccdSit3" rows="2" placeholder="מה קרה? מתי ואיפה?"></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ccdAT3">מחשבה אוטומטית (AT)</label>
+                                            <textarea id="ccdAT3" rows="2" placeholder="מה עבר בראש באותו רגע?"></textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ccdMeaning3">משמעות המחשבה (Meaning of AT)</label>
+                                            <input type="text" id="ccdMeaning3" placeholder="מה זה אומר עליי? (קשר לאמונת היסוד)">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ccdEmo3">רגש + עוצמה (0–100%)</label>
+                                            <input type="text" id="ccdEmo3" placeholder="לדוגמה: אשמה 85%, ייאוש 70%">
+                                        </div>
+                                        <div class="form-group" style="margin-bottom: 0;">
+                                            <label for="ccdBeh3">התנהגות + תחושה גופנית</label>
+                                            <textarea id="ccdBeh3" rows="2" placeholder="תגובה התנהגותית וסימנים בגוף..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Section 5: Maintaining Cycle & Treatment Plan -->
+                            <div class="ccd-section-block">
+                                <h4 class="ccd-section-title"><span class="ccd-step-num">5</span> מעגל השימור ותוכנית הטיפול (Treatment Plan)</h4>
+                                <div class="form-group">
+                                    <label for="ccdCycle">מעגל השימור המרכזי (כיצד ההתנהגות משמרת את המצוקה ואת אמונת היסוד?)</label>
+                                    <textarea id="ccdCycle" rows="2" placeholder="לדוגמה: אכילה רגשית מרגיעה ל-10 דקות אך מייצרת אשמה, דיאטה קיצונית למחרת וחיזוק האמונה 'אין לי שליטה'..."></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="ccdGoals">יעדים טיפוליים מדידים (SMART Goals)</label>
+                                        <textarea id="ccdGoals" rows="2" placeholder="1. הפחתת אירועי אכילה לילית... 2. תרגול יומי של נשימה ויומן אפר״ת..."></textarea>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="ccdPlan">מוקדי התערבות וחסמים צפויים</label>
+                                        <textarea id="ccdPlan" rows="2" placeholder="התערבות קוגניטיבית, ויסות גופני, כרטיסיות התמודדות + מענה לפרפקציוניזם או בושה..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.08rem; padding: 1rem;">
+                                <i class="fa-solid fa-floppy-disk"></i> שמור המשגה והפק דיאגרמת CCD מעוצבת
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Saved CCD Archive & Visual Diagram Output -->
+                    <div id="beckCCDArchive" class="ccd-archive"></div>
+                </div>
+
+                <!-- CCD SUB-TAB 2: PROTOCOL GUIDE & WORKED EXAMPLE -->
+                <div id="ccd-tab-guide" class="ccd-panel">
+                    <div class="form-card ccd-form-card">
+                        <span class="mindfulness-badge"><i class="fa-solid fa-book-medical"></i> מדריך קליני • גישת ד"ר ג'ודית ס. בק</span>
+                        <h3 style="color: var(--primary-dark); font-family: 'Rubik'; margin-bottom: 0.8rem;">איך בונים המשגה קוגניטיבית (CCD) לפי פרוטוקול ג'ודית בק?</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">ההמשגה הקוגניטיבית היא "מפת הדרכים החיה" של הטיפול: היא נפתחת במפגש האינטק ומתעדכנת בשיתוף המטופל/ת לאורך התהליך. המהדורה השלישית (2020) משלבת בין המודל הקלאסי לבין <strong>המשגה מוכוונת-חוזקות והחלמה (Recovery-Oriented CBT)</strong>.</p>
+
+                        <!-- Visual Flow Diagram -->
+                        <div class="ccd-flow-visual">
+                            <div class="ccd-flow-step"><strong>1. היסטוריה התפתחותית</strong><span>חוויות מוקדמות ומסרים סביב רגשות ואוכל</span></div>
+                            <div class="ccd-flow-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                            <div class="ccd-flow-step accent"><strong>2. אמונות יסוד (Core Beliefs)</strong><span>חוסר אונים • חוסר אהבה • חוסר ערך (+ חוזקות ואמונה אדפטיבית)</span></div>
+                            <div class="ccd-flow-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                            <div class="ccd-flow-step"><strong>3. אמונות ביניים (Intermediate Beliefs)</strong><span>עמדות • כללים וחוקים • הנחות מותנות ("אם... אז...")</span></div>
+                            <div class="ccd-flow-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                            <div class="ccd-flow-step"><strong>4. אסטרטגיות התמודדות מפצות</strong><span>אכילה רגשית, דיאטות "הכל או כלום", ריצוי, הימנעות</span></div>
+                            <div class="ccd-flow-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                            <div class="ccd-flow-step highlight"><strong>5. 3 מצבים אופייניים (Cross-Sectional)</strong><span>מצב ➔ מחשבה אוטומטית ➔ משמעות המחשבה ➔ רגש (%) ➔ התנהגות וגוף</span></div>
+                        </div>
+
+                        <div class="helper-box" style="margin-top: 2rem;">
+                            <h4>💡 שאלות "החץ היורד" (Downward Arrow) לחשיפת משמעות המחשבה האוטומטית</h4>
+                            <ul style="padding-right: 1.2rem; color: var(--text-color); line-height: 1.8;">
+                                <li>"נניח שהמחשבה הזו נכונה — מה זה אומר עלייך?"</li>
+                                <li>"מה הדבר הכי גרוע שיקרה אם תישארי עם הרגש הזה בלי לפנות לאוכל?"</li>
+                                <li>"איזו תווית או אמונה פנימית ישנה מתעוררת ברגע הזה?"</li>
+                            </ul>
+                        </div>
+
+                        <h4 style="color: var(--primary-dark); font-family: 'Rubik'; font-size: 1.3rem; margin: 2rem 0 1rem;">דוגמה קלינית מלאה: "תמר" (36) – אכילה רגשית וויסות רגשי</h4>
+                        <div class="ccd-example-summary">
+                            <p><strong>היסטוריה רלוונטית:</strong> בילדות נדרשה להיות "הילדה הטובה והעצמאית"; רגשות כעס ועצב לא קיבלו מקום, בעוד שאוכל מתוק שימש כפרס או הרגעה מהירה.</p>
+                            <p><strong>אמונות יסוד:</strong> "אין לי שליטה מול רגשות קשים" (חוסר אונים) • "אני לא טובה מספיק אם אני טועה" (חוסר ערך) | <strong>אמונה אדפטיבית לחיזוק:</strong> "אני אנושית ומסוגלת לווסת רגשות בדרכים בריאות".</p>
+                            <p><strong>אמונות ביניים:</strong> עמדה: "בלתי נסבל להרגיש מתח או ריקנות" • כלל: "אם חרגתי – היום הרוס" • הנחה: "אם אוכל מתוק ארגע מיד; אם לא – אתפרק".</p>
+                            <p><strong>אסטרטגיות מפצות:</strong> אכילה רגשית בערב, ריצוי-יתר בעבודה, דיאטות קיצוניות למחרת וביקורת עצמית חריפה.</p>
+                        </div>
+
+                        <div class="ccd-example-table-wrap">
+                            <table class="ccd-example-table">
+                                <thead>
+                                    <tr>
+                                        <th>רכיב</th>
+                                        <th>מצב 1 (ביקורת ועומס)</th>
+                                        <th>מצב 2 (ערב ובדידות)</th>
+                                        <th>מצב 3 (חריגה מאכילה)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>מצב</strong></td>
+                                        <td>המנהל העיר על טעות קטנה בדוח.</td>
+                                        <td>21:30 בבית, שקט ועייפות אחרי יום ארוך.</td>
+                                        <td>אכלה 2 עוגיות במשרד בזמן דיאטה.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>מחשבה אוטומטית</strong></td>
+                                        <td>"אני כישלון, הוא רואה שאני לא מספיק טובה."</td>
+                                        <td>"מגיע לי פיצוי; רק אוכל ימלא את הריקנות."</td>
+                                        <td>"כבר הרסתי הכל, אין לי שום כוח רצון."</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>משמעות המחשבה</strong></td>
+                                        <td>"אני פגומה / לא טובה מספיק."</td>
+                                        <td>"אני לבד ואיני יכולה להרגיע את עצמי."</td>
+                                        <td>"אני חסרת שליטה וכישלון."</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>רגש (%)</strong></td>
+                                        <td>חרדה (80%), בושה (75%)</td>
+                                        <td>עייפות רגשית (80%), בדידות (70%)</td>
+                                        <td>אשמה (85%), ייאוש (70%)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>התנהגות וגוף</strong></td>
+                                        <td>כיווץ בחזה; אכילת חטיפים מהירה במטבחון.</td>
+                                        <td>אכילה אוטומטית מול מסך עד אי-נוחות.</td>
+                                        <td>ויתור מוחלט והחלטה על "דיאטה ממחר".</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div style="margin-top: 1.5rem; text-align: center;">
+                            <button type="button" class="btn btn-primary" onclick="switchCCDTab('form'); fillCCDExample();">
+                                <i class="fa-solid fa-arrow-right-to-bracket"></i> פתח את הדוגמה בתוך טופס המילוי לעריכה
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <!-- PAGE 5: BIBLIOGRAPHY & RESOURCES -->

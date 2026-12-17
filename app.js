@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     displayAdherenceDashboard();
     displayBeckWorksheets();
     renderTherapeuticRoadmap();
+    displayBeckCCDs();
 
     // Option Labels Click Handlers for Radio Buttons (Select styling)
     setupQuestionnaireOptions();
@@ -1421,8 +1422,9 @@ const THERAPEUTIC_ROADMAP_PHASES = [
                 title: 'המשגה קוגניטיבית ואמונות יסוד (ג׳ודית בק)',
                 goals: 'העמקה אל אמונות ביניים ואמונות יסוד הקשורות לערך עצמי, דימוי גוף, שליטה ופגימות.',
                 tools: 'שאלוני ג׳ודית בק (DAS / המשגה) וטכניקת החץ היורד.',
-                homework: 'עבודה עם דפי ההמשגה והעמדות בלשונית שאלוני ג׳ודית בק.',
+                homework: 'עבודה עם דפי ההמשגה והעמדות בטופס ההמשגה הקוגניטיבית ובשאלוני ג׳ודית בק.',
                 links: [
+                    { label: 'טופס המשגה (CCD)', page: 'conceptualization', tab: null, icon: 'fa-sitemap' },
                     { label: 'שאלוני ג׳ודית בק', page: 'diagnostics', tab: 'beck', icon: 'fa-file-lines' }
                 ]
             },
@@ -1664,4 +1666,302 @@ function renderTherapeuticRoadmap() {
             </div>
         </div>
     `).join('');
+}
+
+/* ==========================================
+   6. JUDITH BECK COGNITIVE CONCEPTUALIZATION (CCD)
+   ========================================== */
+
+function switchCCDTab(tabId) {
+    document.querySelectorAll('.ccd-panel').forEach(panel => panel.classList.remove('active'));
+    const target = document.getElementById(`ccd-tab-${tabId}`);
+    if (target) target.classList.add('active');
+
+    document.querySelectorAll('#ccdTabNav .roadmap-phase-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-ccd-tab') === tabId);
+    });
+}
+
+function fillCCDExample() {
+    document.getElementById('ccdClientName').value = 'תמר (דוגמה קלינית)';
+    document.getElementById('ccdAge').value = 'בת 36 • מפגש 2';
+    document.getElementById('ccdPresenting').value = 'אכילה רגשית בשעות הערב ובתקופות לחץ בעבודה, מלווה ברגשות אשמה וניסיונות חוזרים לדיאטות נוקשות.';
+    document.getElementById('ccdPrecipitants').value = 'קידום בעבודה שהגביר עומס וציפיות + תחושת בדידות ועייפות בערבים.';
+    document.getElementById('ccdBaseline').value = 'EES: 3.8 | אכילה קשובה: 9/20 | BDI: 16 | BAI: 14';
+    document.getElementById('ccdStrengths').value = 'אחריות גבוהה, רגישות ואמפתיה לזולת, מודעות עצמית ומוטיבציה גבוהה לשינוי.';
+    document.getElementById('ccdValues').value = 'בריאות, שקט נפשי, חופש מאובססיה סביב אוכל ונוכחות מיטיבה בחיים.';
+    document.getElementById('ccdAdaptiveBelief').value = 'אני אנושית ומסוגלת ללמוד לווסת רגשות בדרכים בריאות וחומלות.';
+    document.getElementById('ccdHistory').value = 'בילדות נדרשה להיות "הילדה הטובה והעצמאית"; רגשות כעס ועצב לא קיבלו מקום, ואוכל מתוק שימש כפרס, פיצוי והרגעה מהירה.';
+
+    document.querySelectorAll('input[name="ccdCoreCluster"]').forEach(cb => {
+        cb.checked = cb.value.includes('Helpless') || cb.value.includes('Worthless');
+    });
+
+    document.getElementById('ccdCoreBeliefs').value = 'איני מסוגלת לשאת עומס ורגשות קשים לבד ("אין לי שליטה"); אני לא טובה מספיק אם אני טועה או נחה.';
+    document.getElementById('ccdAttitudes').value = 'זה בלתי נסבל להרגיש מתח, ריקנות או אכזבה.';
+    document.getElementById('ccdRules').value = 'אסור לי לאכזב אחרים; אם כבר חרגתי מהתפריט – היום הרוס.';
+    document.getElementById('ccdAssumpPos').value = 'אם אוכל משהו מתוק ומנחם – ארגע מיד ואוכל להמשיך לתפקד.';
+    document.getElementById('ccdAssumpNeg').value = 'אם לא ארגיע את הלחץ מיד – אתפרק ואאבד שליטה.';
+    document.getElementById('ccdCopingUnhelpful').value = 'אכילה רגשית בערב, ריצוי-יתר בעבודה, דיאטות "הכל או כלום" למחרת, ביקורת עצמית חריפה.';
+    document.getElementById('ccdCopingHelpful').value = 'נשימת 4-4-6, גלישה על הדחף (Urge Surfing), אכילה סדירה וקשובה, כרטיסיות התמודדות, הצבת גבולות.';
+
+    document.getElementById('ccdSit1').value = 'המנהל העיר על טעות קטנה בדוח.';
+    document.getElementById('ccdAT1').value = 'אני כישלון, הוא רואה שאני לא מספיק טובה.';
+    document.getElementById('ccdMeaning1').value = 'אני פגומה / לא טובה מספיק.';
+    document.getElementById('ccdEmo1').value = 'חרדה (80%), בושה (75%)';
+    document.getElementById('ccdBeh1').value = 'כיווץ בחזה ובכתפיים; פנייה למטבחון לאכול חטיפים במהירות.';
+
+    document.getElementById('ccdSit2').value = '21:30 בבית, שקט ועייפות אחרי יום ארוך.';
+    document.getElementById('ccdAT2').value = 'עבדתי כל כך קשה, מגיע לי פיצוי; רק אוכל ימלא את הריקנות.';
+    document.getElementById('ccdMeaning2').value = 'אני לבד ואיני יכולה להרגיע את עצמי בלי אוכל.';
+    document.getElementById('ccdEmo2').value = 'עייפות רגשית (80%), בדידות (70%)';
+    document.getElementById('ccdBeh2').value = 'ישיבה מול מסך ואכילה אוטומטית עד אי-נוחות.';
+
+    document.getElementById('ccdSit3').value = 'אכלה 2 עוגיות במשרד אחרי דיאטה קפדנית.';
+    document.getElementById('ccdAT3').value = 'כבר הרסתי הכל היום, אין לי שום כוח רצון.';
+    document.getElementById('ccdMeaning3').value = 'אני חסרת שליטה וכישלון.';
+    document.getElementById('ccdEmo3').value = 'אשמה (85%), ייאוש (70%)';
+    document.getElementById('ccdBeh3').value = 'ויתור מוחלט והחלטה על "דיאטה קיצונית ממחר".';
+
+    document.getElementById('ccdCycle').value = 'אכילה רגשית מרגיעה ל-10 דקות אך מייצרת אשמה, דיאטה קיצונית למחרת וחיזוק אמונת היסוד "אין לי שליטה".';
+    document.getElementById('ccdGoals').value = '1. הפחתת אירועי אכילה לילית מ-5 ל-1 בשבוע. 2. תרגול נשימה 4-4-6 ויומן אפר"ת ברגעי דחף. 3. ייצוב אכילה סדירה.';
+    document.getElementById('ccdPlan').value = 'ייצוב אכילה (CBT-E), מיינדפולנס וגלישה על הדחף, איתגור אמונות "הכל או כלום", כרטיסיות התמודדות וחמלה עצמית.';
+
+    showToast('הדוגמה הקלינית נטענה לטופס — ניתן לערוך ולשמור', 'success');
+}
+
+function clearCCDForm() {
+    const form = document.getElementById('beckCCDForm');
+    if (form) form.reset();
+    showToast('הטופס נוקה');
+}
+
+function saveBeckCCD(event) {
+    event.preventDefault();
+
+    const clusters = Array.from(document.querySelectorAll('input[name="ccdCoreCluster"]:checked')).map(cb => cb.value);
+
+    const ccd = {
+        clientName: document.getElementById('ccdClientName').value.trim(),
+        age: document.getElementById('ccdAge').value.trim(),
+        presenting: document.getElementById('ccdPresenting').value.trim(),
+        precipitants: document.getElementById('ccdPrecipitants').value.trim(),
+        baseline: document.getElementById('ccdBaseline').value.trim(),
+        strengths: document.getElementById('ccdStrengths').value.trim(),
+        values: document.getElementById('ccdValues').value.trim(),
+        adaptiveBelief: document.getElementById('ccdAdaptiveBelief').value.trim(),
+        history: document.getElementById('ccdHistory').value.trim(),
+        clusters,
+        coreBeliefs: document.getElementById('ccdCoreBeliefs').value.trim(),
+        attitudes: document.getElementById('ccdAttitudes').value.trim(),
+        rules: document.getElementById('ccdRules').value.trim(),
+        assumpPos: document.getElementById('ccdAssumpPos').value.trim(),
+        assumpNeg: document.getElementById('ccdAssumpNeg').value.trim(),
+        copingUnhelpful: document.getElementById('ccdCopingUnhelpful').value.trim(),
+        copingHelpful: document.getElementById('ccdCopingHelpful').value.trim(),
+        situations: [
+            {
+                sit: document.getElementById('ccdSit1').value.trim(),
+                at: document.getElementById('ccdAT1').value.trim(),
+                meaning: document.getElementById('ccdMeaning1').value.trim(),
+                emo: document.getElementById('ccdEmo1').value.trim(),
+                beh: document.getElementById('ccdBeh1').value.trim()
+            },
+            {
+                sit: document.getElementById('ccdSit2').value.trim(),
+                at: document.getElementById('ccdAT2').value.trim(),
+                meaning: document.getElementById('ccdMeaning2').value.trim(),
+                emo: document.getElementById('ccdEmo2').value.trim(),
+                beh: document.getElementById('ccdBeh2').value.trim()
+            },
+            {
+                sit: document.getElementById('ccdSit3').value.trim(),
+                at: document.getElementById('ccdAT3').value.trim(),
+                meaning: document.getElementById('ccdMeaning3').value.trim(),
+                emo: document.getElementById('ccdEmo3').value.trim(),
+                beh: document.getElementById('ccdBeh3').value.trim()
+            }
+        ],
+        cycle: document.getElementById('ccdCycle').value.trim(),
+        goals: document.getElementById('ccdGoals').value.trim(),
+        plan: document.getElementById('ccdPlan').value.trim(),
+        date: new Date().toLocaleDateString('he-IL')
+    };
+
+    const list = JSON.parse(localStorage.getItem('cbt_beck_ccds') || '[]');
+    list.unshift(ccd);
+    localStorage.setItem('cbt_beck_ccds', JSON.stringify(list));
+
+    displayBeckCCDs();
+    showToast('ההמשגה הקוגניטיבית (CCD) נשמרה בהצלחה!', 'success');
+
+    const archive = document.getElementById('beckCCDArchive');
+    if (archive) {
+        archive.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+function displayBeckCCDs() {
+    const container = document.getElementById('beckCCDArchive');
+    if (!container) return;
+
+    const list = JSON.parse(localStorage.getItem('cbt_beck_ccds') || '[]');
+    if (list.length === 0) {
+        container.innerHTML = '';
+        return;
+    }
+
+    container.innerHTML = `
+        <h3 style="color: var(--primary-dark); font-family: 'Rubik'; margin-bottom: 0.4rem;">המשגות קוגניטיביות שמורות (CCD)</h3>
+        ${list.map((c, index) => `
+            <div class="ccd-saved-card">
+                <div class="ccd-saved-header">
+                    <div>
+                        <h4><i class="fa-solid fa-sitemap" style="color: var(--primary-color); margin-left: 0.4rem;"></i>${escapeHtml(c.clientName)} ${c.age ? `— ${escapeHtml(c.age)}` : ''}</h4>
+                        <span class="record-date">עודכן בתאריך: ${escapeHtml(c.date)}</span>
+                    </div>
+                    <div class="ccd-toolbar-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="printBeckCCD(${index})"><i class="fa-solid fa-print"></i> הדפס / PDF</button>
+                        <button type="button" class="btn-delete" onclick="deleteBeckCCD(${index})"><i class="fa-solid fa-trash-can"></i> מחק</button>
+                    </div>
+                </div>
+
+                <div class="ccd-saved-grid">
+                    <div class="ccd-saved-box">
+                        <strong>תלונה עיקרית וגורמים מזרזים</strong>
+                        <p>${escapeHtml(c.presenting)}${c.precipitants ? ` | <em>מזרזים:</em> ${escapeHtml(c.precipitants)}` : ''}</p>
+                        ${c.baseline ? `<p style="margin-top:0.35rem; color: var(--primary-dark);"><strong>מדדי קו בסיס:</strong> ${escapeHtml(c.baseline)}</p>` : ''}
+                    </div>
+                    <div class="ccd-saved-box">
+                        <strong>חוזקות, ערכים ואמונה אדפטיבית (מהדורה 3)</strong>
+                        <p>${escapeHtml(c.strengths || '—')}</p>
+                        ${c.adaptiveBelief ? `<p style="margin-top:0.35rem; color: var(--primary-dark);"><strong>אמונה לחיזוק:</strong> ${escapeHtml(c.adaptiveBelief)}</p>` : ''}
+                    </div>
+                    <div class="ccd-saved-box">
+                        <strong>היסטוריה התפתחותית ואמונות יסוד</strong>
+                        ${c.clusters && c.clusters.length ? `<div style="margin-bottom:0.35rem;">${c.clusters.map(cl => `<span class="history-badge beck" style="margin-left:0.3rem;">${escapeHtml(cl)}</span>`).join('')}</div>` : ''}
+                        <p><strong>אמונות יסוד:</strong> ${escapeHtml(c.coreBeliefs)}</p>
+                        ${c.history ? `<p style="margin-top:0.35rem; color: var(--text-muted);">${escapeHtml(c.history)}</p>` : ''}
+                    </div>
+                    <div class="ccd-saved-box">
+                        <strong>אמונות ביניים ואסטרטגיות התמודדות</strong>
+                        ${c.attitudes ? `<p><strong>עמדות:</strong> ${escapeHtml(c.attitudes)}</p>` : ''}
+                        ${c.rules ? `<p><strong>כללים:</strong> ${escapeHtml(c.rules)}</p>` : ''}
+                        ${c.assumpPos || c.assumpNeg ? `<p><strong>הנחות:</strong> ${escapeHtml(c.assumpPos)} ${c.assumpNeg ? `/ ${escapeHtml(c.assumpNeg)}` : ''}</p>` : ''}
+                        ${c.copingUnhelpful ? `<p style="margin-top:0.35rem;"><strong>מפצות:</strong> ${escapeHtml(c.copingUnhelpful)}</p>` : ''}
+                        ${c.copingHelpful ? `<p><strong>אדפטיביות:</strong> ${escapeHtml(c.copingHelpful)}</p>` : ''}
+                    </div>
+                </div>
+
+                ${c.situations && c.situations.some(s => s.sit || s.at) ? `
+                    <div class="ccd-example-table-wrap" style="margin-bottom: 1.2rem;">
+                        <table class="ccd-example-table">
+                            <thead>
+                                <tr>
+                                    <th>רכיב</th>
+                                    <th>מצב 1</th>
+                                    <th>מצב 2</th>
+                                    <th>מצב 3</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>מצב</strong></td>${c.situations.map(s => `<td>${escapeHtml(s.sit || '—')}</td>`).join('')}</tr>
+                                <tr><td><strong>מחשבה אוטומטית</strong></td>${c.situations.map(s => `<td>${escapeHtml(s.at || '—')}</td>`).join('')}</tr>
+                                <tr><td><strong>משמעות המחשבה</strong></td>${c.situations.map(s => `<td>${escapeHtml(s.meaning || '—')}</td>`).join('')}</tr>
+                                <tr><td><strong>רגש (%)</strong></td>${c.situations.map(s => `<td>${escapeHtml(s.emo || '—')}</td>`).join('')}</tr>
+                                <tr><td><strong>התנהגות וגוף</strong></td>${c.situations.map(s => `<td>${escapeHtml(s.beh || '—')}</td>`).join('')}</tr>
+                            </tbody>
+                        </table>
+                    </div>
+                ` : ''}
+
+                ${c.cycle || c.goals || c.plan ? `
+                    <div class="ccd-saved-box" style="background: rgba(110, 130, 110, 0.07);">
+                        <strong>מעגל שימור ותוכנית טיפול</strong>
+                        ${c.cycle ? `<p><strong>מעגל שימור:</strong> ${escapeHtml(c.cycle)}</p>` : ''}
+                        ${c.goals ? `<p><strong>יעדי SMART:</strong> ${escapeHtml(c.goals)}</p>` : ''}
+                        ${c.plan ? `<p><strong>התערבויות וחסמים:</strong> ${escapeHtml(c.plan)}</p>` : ''}
+                    </div>
+                ` : ''}
+            </div>
+        `).join('')}
+    `;
+}
+
+function deleteBeckCCD(index) {
+    const list = JSON.parse(localStorage.getItem('cbt_beck_ccds') || '[]');
+    list.splice(index, 1);
+    localStorage.setItem('cbt_beck_ccds', JSON.stringify(list));
+    displayBeckCCDs();
+    showToast('ההמשגה הקוגניטיבית נמחקה', 'error');
+}
+
+function printBeckCCD(index) {
+    const list = JSON.parse(localStorage.getItem('cbt_beck_ccds') || '[]');
+    const c = list[index];
+    if (!c) return;
+
+    const w = window.open('', '_blank', 'width=960,height=800');
+    if (!w) {
+        showToast('אנא אפשרו חלונות קופצים בדפדפן להדפסה', 'error');
+        return;
+    }
+
+    w.document.write(`
+        <!DOCTYPE html>
+        <html lang="he" dir="rtl">
+        <head>
+            <meta charset="UTF-8">
+            <title>המשגה קוגניטיבית (ג׳ודית בק) - ${escapeHtml(c.clientName)}</title>
+            <style>
+                body { font-family: Arial, sans-serif; direction: rtl; color: #222; padding: 28px; line-height: 1.55; }
+                h1 { color: #4A584A; border-bottom: 2px solid #6E826E; padding-bottom: 10px; font-size: 22px; }
+                h2 { color: #4A584A; font-size: 16px; margin-top: 18px; background: #f3f7f2; padding: 6px 10px; border-right: 4px solid #6E826E; }
+                .box { border: 1px solid #d5ddd5; border-radius: 8px; padding: 10px 14px; margin-top: 8px; }
+                table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+                th, td { border: 1px solid #ccc; padding: 8px; text-align: right; vertical-align: top; }
+                th { background: #eef3ee; }
+            </style>
+        </head>
+        <body>
+            <h1>דיאגרמת המשגה קוגניטיבית (CCD) — פרוטוקול ד"ר ג'ודית ס. בק</h1>
+            <p><strong>מטופל/ת:</strong> ${escapeHtml(c.clientName)} ${c.age ? `| ${escapeHtml(c.age)}` : ''} | <strong>תאריך:</strong> ${escapeHtml(c.date)}</p>
+            <h2>1. רקע קליני וחוזקות</h2>
+            <div class="box">
+                <p><strong>תלונה עיקרית:</strong> ${escapeHtml(c.presenting)}</p>
+                <p><strong>גורמים מזרזים:</strong> ${escapeHtml(c.precipitants || '—')}</p>
+                <p><strong>מדדי קו בסיס:</strong> ${escapeHtml(c.baseline || '—')}</p>
+                <p><strong>חוזקות וערכים:</strong> ${escapeHtml(c.strengths || '—')} | ${escapeHtml(c.values || '—')}</p>
+                <p><strong>אמונת יסוד אדפטיבית לחיזוק:</strong> ${escapeHtml(c.adaptiveBelief || '—')}</p>
+            </div>
+            <h2>2. המשגה אורכית (אמונות ואסטרטגיות)</h2>
+            <div class="box">
+                <p><strong>היסטוריה רלוונטית:</strong> ${escapeHtml(c.history || '—')}</p>
+                <p><strong>אשכולות ואמונות יסוד:</strong> ${(c.clusters || []).map(escapeHtml).join(', ')} — ${escapeHtml(c.coreBeliefs)}</p>
+                <p><strong>אמונות ביניים:</strong> עמדות: ${escapeHtml(c.attitudes || '—')} | כללים: ${escapeHtml(c.rules || '—')} | הנחות: ${escapeHtml(c.assumpPos || '—')} / ${escapeHtml(c.assumpNeg || '—')}</p>
+                <p><strong>אסטרטגיות מפצות:</strong> ${escapeHtml(c.copingUnhelpful || '—')}</p>
+                <p><strong>אסטרטגיות אדפטיביות:</strong> ${escapeHtml(c.copingHelpful || '—')}</p>
+            </div>
+            <h2>3. דיאגרמת 3 מצבים אופייניים</h2>
+            <table>
+                <thead><tr><th>רכיב</th><th>מצב 1</th><th>מצב 2</th><th>מצב 3</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>מצב</strong></td>${c.situations.map(s => `<td>${escapeHtml(s.sit || '—')}</td>`).join('')}</tr>
+                    <tr><td><strong>מחשבה אוטומטית</strong></td>${c.situations.map(s => `<td>${escapeHtml(s.at || '—')}</td>`).join('')}</tr>
+                    <tr><td><strong>משמעות המחשבה</strong></td>${c.situations.map(s => `<td>${escapeHtml(s.meaning || '—')}</td>`).join('')}</tr>
+                    <tr><td><strong>רגש (%)</strong></td>${c.situations.map(s => `<td>${escapeHtml(s.emo || '—')}</td>`).join('')}</tr>
+                    <tr><td><strong>התנהגות וגוף</strong></td>${c.situations.map(s => `<td>${escapeHtml(s.beh || '—')}</td>`).join('')}</tr>
+                </tbody>
+            </table>
+            <h2>4. מעגל שימור ותוכנית טיפול</h2>
+            <div class="box">
+                <p><strong>מעגל שימור:</strong> ${escapeHtml(c.cycle || '—')}</p>
+                <p><strong>יעדי SMART:</strong> ${escapeHtml(c.goals || '—')}</p>
+                <p><strong>מוקדי התערבות וחסמים:</strong> ${escapeHtml(c.plan || '—')}</p>
+            </div>
+            <script>window.onload = () => { window.print(); };<\/script>
+        </body>
+        </html>
+    `);
+    w.document.close();
 }
